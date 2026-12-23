@@ -11,12 +11,10 @@ Including their notices does not relicense those components or imply endorsement
 | Avalonia and Fluent theme, 12.1.3 | https://github.com/AvaloniaUI/Avalonia/tree/8eeda4f6f546165b3f72e63c9f42247abb306905 | MIT: licenses/Avalonia-MIT.txt; upstream component notices: licenses/Avalonia-NOTICE.txt |
 | Material.Icons and Material.Icons.Avalonia, 3.0.2 | https://github.com/SKProCH/Material.Icons/tree/1d6a5fe9b15d7489212f79e1d16d05e61b7166ad | Wrapper code: licenses/Material.Icons-MIT.txt; icon collection: licenses/Pictogrammers-LICENSE.txt and licenses/Apache-2.0.txt |
 | MicroCom.Runtime, 0.11.6 | https://github.com/kekekeks/MicroCom/tree/76785efcafd91b5902fd19dd11145f6dd655b7b4 | licenses/MicroCom-MIT.txt |
-| Package icon: src/KD.UI.Rice/Assets/icon.png | https://www.iconarchive.com/show/material-icons-by-pictogrammers/linux-icon.html | Pictogrammers Team, Apache-2.0: licenses/Apache-2.0.txt |
 
-The package icon is a project-specific modified composition based on the
-Pictogrammers Linux icon, rather than the unmodified upstream icon. The existing
-repository records this source; the exact historical editing steps were not
-recorded. The notice applies to the package icon, not the new demo illustration.
+The package icon (src/KD.UI.Rice/Assets/layers-512.png, vector source layers.svg)
+is the project's own artwork and is covered by the MIT license in LICENSE; it
+contains no third-party material.
 
 ### Theme palette acknowledgements
 

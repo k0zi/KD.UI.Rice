@@ -17,7 +17,7 @@
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageTags>avalonia;theme;titlebar;frameless;linux;ubuntu;fedora;nord;dracula;sidemenu;activitybar;navigation;card;groupbox;chat;ai;llm;assistant;aichat;progress;progressring;spinner;loading;overlay;splash;splashscreen;uml;plantuml;diagram;markdown;commonmark;gfm;mermaid;chart;charts;graph;pie;gantt;heatmap;gauge;dialog;messagebox;toast;notification;infobar;emptystate;skeleton;breadcrumb;segmented;tabs;tabview;ribbon;commandpalette;propertygrid;timeline;kanban;codeeditor;syntaxhighlighting;dock;docking;splitter;calendar;scheduler;resourcetimeline;orgchart;organization;hierarchy;pivot;pivotgrid;diff</PackageTags>
     <PackageReadmeFile>README.md</PackageReadmeFile>
-    <PackageIcon>icon.png</PackageIcon>
+    <PackageIcon>layers-512.png</PackageIcon>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <NoWarn>$(NoWarn);CS1591</NoWarn>
     <IncludeSymbols>true</IncludeSymbols>
@@ -30,7 +30,7 @@
     <None Include="..\..\THIRD_PARTY_NOTICES.md" Pack="true" PackagePath="/" />
     <None Include="..\..\licenses\*.txt" Pack="true" PackagePath="licenses/" />
     <None Include="..\..\README.md" Pack="true" PackagePath="\" />
-    <None Include="Assets\icon.png" Pack="true" PackagePath="\" />
+    <None Include="Assets\layers-512.png" Pack="true" PackagePath="\" />
   </ItemGroup>
 
   <ItemGroup>

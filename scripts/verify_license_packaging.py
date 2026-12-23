@@ -28,7 +28,7 @@ def verify(packages_dir, demo_output=None):
                 name = source.relative_to(ROOT).as_posix()
                 if archive.read(name) != source.read_bytes():
                     raise ValueError(f'{package.name}: missing or stale {name}')
-            if archive.read('icon.png') != (ROOT / 'src/KD.UI.Rice/Assets/icon.png').read_bytes():
+            if archive.read('layers-512.png') != (ROOT / 'src/KD.UI.Rice/Assets/layers-512.png').read_bytes():
                 raise ValueError(f'{package.name}: incorrect package icon')
             forbidden = ('TestData', '-examples.json', 'CC-BY-SA', 'licenses/demo/')
             if any(part in name for name in archive.namelist() for part in forbidden):

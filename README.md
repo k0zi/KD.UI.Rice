@@ -4,7 +4,7 @@
 [![NuGet](https://img.shields.io/nuget/v/KD.UI.Rice.svg)](https://www.nuget.org/packages/KD.UI.Rice)
 [![NuGet downloads](https://img.shields.io/nuget/dt/KD.UI.Rice.svg)](https://www.nuget.org/packages/KD.UI.Rice)
 
-<img src="https://raw.githubusercontent.com/k0zi/KD.UI.Rice/main/src/KD.UI.Rice/Assets/icon.png" alt="KD.UI.Rice icon" width="96" />
+<img src="https://raw.githubusercontent.com/k0zi/KD.UI.Rice/main/src/KD.UI.Rice/Assets/layers-512.png" alt="KD.UI.Rice icon" width="96" />
 
 Avalonia 12 library: frameless `RiceWindow` with a custom title bar and a soft gradient background in the shades of the
 accent, and Linux distro inspired themes (Ubuntu, Fedora, Manjaro, openSUSE, Nord, Solarized, Dracula, Gruvbox,
@@ -453,13 +453,10 @@ affiliated with or endorsed by them, and it ships no logos of these products. Se
 
 ## Icon
 
-The package icon (`src/KD.UI.Rice/Assets/icon.png`) is based on the
-[Linux icon](https://www.iconarchive.com/show/material-icons-by-pictogrammers/linux-icon.html)
-from the Material Icons set by Pictogrammers, licensed under the
-[Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0).
-
-The full Apache-2.0 text is included in `licenses/Apache-2.0.txt`; this icon is a
-modified project composition. The demo uses a separate rice-bowl illustration
+The package icon (`src/KD.UI.Rice/Assets/layers-512.png`, "Layers") is the project's own
+artwork, drawn for KD.UI.Rice and licensed under the MIT license like the source code. The
+vector source is `src/KD.UI.Rice/Assets/layers.svg`, with PNG exports from 16 to 1024 px
+next to it. The demo uses a separate rice-bowl illustration
 generated specifically for this project; its prompt and provenance are recorded
 in `samples/KD.UI.Rice.Demo/Assets/icon.provenance.md`.
 

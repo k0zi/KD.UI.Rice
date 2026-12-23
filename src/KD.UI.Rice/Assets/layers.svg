@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 128 128">
+  <title>Layers – terminál és komponensrétegek</title>
+  <defs>
+    <linearGradient id="top" x2=".35" y2="1">
+      <stop stop-color="#8962FF"/>
+      <stop offset="1" stop-color="#5935D5"/>
+    </linearGradient>
+    <path id="tile" d="M58 6Q64 3 70 6L118 30Q126 34 118 38L70 62Q64 65 58 62L10 38Q2 34 10 30Z"/>
+  </defs>
+  <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#tile" y="58" fill="#087E84"/>
+  <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#tile" y="54" fill="#22D6BF"/>
+  <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#tile" y="32" fill="#272273"/>
+  <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#tile" y="27" fill="#4649C6"/>
+  <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#tile" y="5" fill="#4023A5"/>
+  <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#tile" fill="url(#top)"/>
+  <g fill="none" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M47 24L60 34L47 44" stroke="white"/>
+    <path d="M70 44H84" stroke="#7CFFE3"/>
+  </g>
+</svg>

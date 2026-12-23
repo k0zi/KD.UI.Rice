@@ -1,0 +1,12 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:rice="clr-namespace:KD.UI.Rice.Controls">
+  <!-- The text of the buttons and labels of a RiceShrinkPanel is cut with an ellipsis when the row gives way. -->
+  <Style Selector="rice|RiceShrinkPanel > Button /template/ ContentPresenter#PART_ContentPresenter,
+                   rice|RiceShrinkPanel > ToggleButton /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+  </Style>
+  <Style Selector="rice|RiceShrinkPanel > TextBlock">
+    <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+  </Style>
+</Styles>

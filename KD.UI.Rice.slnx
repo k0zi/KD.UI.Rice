@@ -1,0 +1,16 @@
+<Solution>
+  <Folder Name="/samples/">
+    <Project Path="samples/KD.UI.Rice.Demo/KD.UI.Rice.Demo.csproj" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/KD.UI.Rice/KD.UI.Rice.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/KD.UI.Rice.Screenshots/KD.UI.Rice.Screenshots.csproj" />
+    <Project Path="tools/KD.UI.Rice.ThemeEditor/KD.UI.Rice.ThemeEditor.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/KD.UI.Rice.Headless.Tests/KD.UI.Rice.Headless.Tests.csproj" />
+    <Project Path="tests/KD.UI.Rice.Tests/KD.UI.Rice.Tests.csproj" />
+  </Folder>
+</Solution>

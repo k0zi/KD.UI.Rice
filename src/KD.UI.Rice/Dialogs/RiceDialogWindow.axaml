@@ -1,0 +1,8 @@
+<rice:RiceWindow xmlns="https://github.com/avaloniaui"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                 xmlns:rice="clr-namespace:KD.UI.Rice.Controls"
+                 x:Class="KD.UI.Rice.Dialogs.RiceDialogWindow"
+                 ShowTitleBar="False" SizeToContent="Height"
+                 CanResize="False" CanMinimize="False" CanMaximize="False"
+                 ShowThemeToggle="False" ShowInTaskbar="False"
+                 WindowStartupLocation="CenterOwner" />

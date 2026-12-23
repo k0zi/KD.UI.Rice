@@ -1,0 +1,117 @@
+name: Build
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: 'Publish the package to nuget.org'
+        type: boolean
+        default: false
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+  PACKAGE_DIR: ${{ github.workspace }}/artifacts/packages
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # Nerdbank.GitVersioning needs the full history to compute the git height
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            10.0.x
+            11.0.x
+
+      - name: Restore
+        run: dotnet restore KD.UI.Rice.slnx
+
+      # GeneratePackageOnBuild packs the library into artifacts/packages (PACKAGE_DIR) as part of the build.
+      - name: Build
+        run: dotnet build KD.UI.Rice.slnx -c Release --no-restore -p:ContinuousIntegrationBuild=true
+
+      - name: Verify license packaging
+        run: python3 scripts/verify_license_packaging.py --demo-output samples/KD.UI.Rice.Demo/bin/Release/net10.0
+
+      - name: Test
+        run: dotnet test KD.UI.Rice.slnx -c Release --no-build
+
+      - name: Upload packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: packages
+          path: |
+            ${{ env.PACKAGE_DIR }}/*.nupkg
+            ${{ env.PACKAGE_DIR }}/*.snupkg
+          if-no-files-found: error
+
+  # The trim and AOT warnings of the whole app, dependencies included, only show up in a native build.
+  native-aot:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        framework: [ net10.0, net11.0 ]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            10.0.x
+            11.0.x
+
+      - name: Publish the demo as a native executable
+        run: >
+          dotnet publish samples/KD.UI.Rice.Demo -c Release -r linux-x64
+          -p:AppTargetFramework=${{ matrix.framework }}
+          -p:PublishAot=true
+          -p:TreatWarningsAsErrors=true
+          -p:GeneratePackageOnBuild=false
+
+  publish:
+    needs: [ build, native-aot ]
+    if: startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.publish)
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write # required for nuget.org trusted publishing (OIDC)
+    steps:
+      - name: Download packages
+        uses: actions/download-artifact@v4
+        with:
+          name: packages
+          path: packages
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      # Exchanges the GitHub OIDC token for a short-lived nuget.org API key (trusted publishing).
+      - name: NuGet login
+        id: login
+        uses: NuGet/login@v1
+        with:
+          user: ${{ secrets.NUGET_USER }}
+
+      # The .snupkg symbol packages are pushed automatically next to their .nupkg.
+      - name: Push to nuget.org
+        run: >
+          dotnet nuget push "packages/*.nupkg"
+          --api-key ${{ steps.login.outputs.NUGET_API_KEY }}
+          --source https://api.nuget.org/v3/index.json
+          --skip-duplicate

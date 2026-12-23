@@ -1,0 +1,64 @@
+<rice:RiceWindow xmlns="https://github.com/avaloniaui"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                 xmlns:rice="clr-namespace:KD.UI.Rice.Controls;assembly=KD.UI.Rice"
+                 xmlns:icons="clr-namespace:Material.Icons;assembly=Material.Icons"
+                 x:Class="KD.UI.Rice.Demo.MainWindow"
+                 Width="980" Height="600" MinWidth="640" MinHeight="360"
+                 WindowStartupLocation="CenterScreen"
+                 ShowThemeSettingsButton="True" ShowAboutButton="True">
+  <DockPanel>
+    <!-- One item per control; the icons show the supported kinds: image, Material icon, emoji.
+         "Containers" has sub items: it expands / collapses instead of being selected. -->
+    <rice:RiceSideMenu Name="SideMenu" DockPanel.Dock="Left">
+      <rice:RiceSideMenu.Header>
+        <TextBlock FontWeight="SemiBold" Text="Rice Demo" TextTrimming="CharacterEllipsis" />
+      </rice:RiceSideMenu.Header>
+      <rice:RiceSideMenuItem Name="HomeItem" Header="Home" IsSelected="True">
+        <rice:RiceSideMenuItem.Icon>
+          <Image Source="/Assets/icon.png" />
+        </rice:RiceSideMenuItem.Icon>
+      </rice:RiceSideMenuItem>
+      <rice:RiceSideMenuItem Icon="{x:Static icons:MaterialIconKind.ViewDashboardOutline}" Header="Containers"
+                             IsExpanded="True">
+        <rice:RiceSideMenuItem Name="CardItem" Icon="{x:Static icons:MaterialIconKind.CardOutline}" Header="Card" />
+        <rice:RiceSideMenuItem Name="GroupBoxItem" Icon="{x:Static icons:MaterialIconKind.SelectGroup}" Header="Group box" />
+      </rice:RiceSideMenuItem>
+      <rice:RiceSideMenuItem Name="ChatItem" Icon="💬" Header="Chat" />
+      <rice:RiceSideMenuItem Name="AiChatItem" Icon="{x:Static icons:MaterialIconKind.CreationOutline}" Header="AI chat" />
+      <rice:RiceSideMenuItem Name="ProgressItem" Icon="{x:Static icons:MaterialIconKind.ProgressClock}" Header="Progress" />
+      <rice:RiceSideMenuItem Name="UmlItem" Icon="{x:Static icons:MaterialIconKind.SitemapOutline}" Header="UML" />
+      <rice:RiceSideMenuItem Name="MarkdownItem" Icon="{x:Static icons:MaterialIconKind.LanguageMarkdownOutline}" Header="Markdown" />
+      <rice:RiceSideMenuItem Name="ChartsItem" Icon="{x:Static icons:MaterialIconKind.ChartBar}" Header="Charts" />
+      <rice:RiceSideMenuItem Name="DialogsItem" Icon="{x:Static icons:MaterialIconKind.MessageAlertOutline}" Header="Dialogs" />
+      <rice:RiceSideMenuItem Name="ToastsItem" Icon="{x:Static icons:MaterialIconKind.BellOutline}" Header="Toasts" />
+      <rice:RiceSideMenuItem Name="FeedbackItem" Icon="{x:Static icons:MaterialIconKind.InformationSlabCircleOutline}" Header="Feedback" />
+      <rice:RiceSideMenuItem Name="NavigationItem" Icon="{x:Static icons:MaterialIconKind.Tab}" Header="Navigation" />
+      <rice:RiceSideMenuItem Name="ActivityBarItem" Icon="{x:Static icons:MaterialIconKind.DockLeft}" Header="Activity bar" />
+      <rice:RiceSideMenuItem Name="RibbonItem" Icon="{x:Static icons:MaterialIconKind.DockTop}" Header="Ribbon" />
+      <rice:RiceSideMenuItem Name="PropertyGridItem" Icon="{x:Static icons:MaterialIconKind.FormatListBulletedType}" Header="Property grid" />
+      <rice:RiceSideMenuItem Name="CommandPaletteItem" Icon="{x:Static icons:MaterialIconKind.ConsoleLine}" Header="Command palette" />
+      <rice:RiceSideMenuItem Icon="{x:Static icons:MaterialIconKind.BriefcaseOutline}" Header="Workspace" IsExpanded="True">
+        <rice:RiceSideMenuItem Name="TimelineItem" Icon="{x:Static icons:MaterialIconKind.TimelineClockOutline}" Header="Timeline" />
+        <rice:RiceSideMenuItem Name="KanbanItem" Icon="{x:Static icons:MaterialIconKind.ViewColumnOutline}" Header="Kanban board" />
+        <rice:RiceSideMenuItem Name="CodeEditorItem" Icon="{x:Static icons:MaterialIconKind.CodeBraces}" Header="Code editor" />
+        <rice:RiceSideMenuItem Name="CodeViewItem" Icon="{x:Static icons:MaterialIconKind.CodeTags}" Header="Code view" />
+        <rice:RiceSideMenuItem Name="DockLayoutItem" Icon="{x:Static icons:MaterialIconKind.ViewQuiltOutline}" Header="Dock layout" />
+        <rice:RiceSideMenuItem Name="SchedulerItem" Icon="{x:Static icons:MaterialIconKind.CalendarMonthOutline}" Header="Calendar" />
+        <rice:RiceSideMenuItem Name="ResourceTimelineItem" Icon="{x:Static icons:MaterialIconKind.ChartGantt}" Header="Resource timeline" />
+        <rice:RiceSideMenuItem Name="OrgChartItem" Icon="{x:Static icons:MaterialIconKind.Sitemap}" Header="Organization chart" />
+        <rice:RiceSideMenuItem Name="PivotGridItem" Icon="{x:Static icons:MaterialIconKind.TablePivot}" Header="Pivot grid" />
+        <rice:RiceSideMenuItem Name="DiffItem" Icon="{x:Static icons:MaterialIconKind.FileCompare}" Header="Diff" />
+      </rice:RiceSideMenuItem>
+      <rice:RiceSideMenu.Footer>
+        <StackPanel>
+          <rice:RiceSideMenuItem Icon="{x:Static icons:MaterialIconKind.Cog}" Header="Settings"
+                                 Click="OnSettingsClicked" />
+          <rice:RiceSideMenuItem Icon="{x:Static icons:MaterialIconKind.InformationOutline}" Header="About"
+                                 Click="OnAboutClicked" />
+        </StackPanel>
+      </rice:RiceSideMenu.Footer>
+    </rice:RiceSideMenu>
+
+    <ContentControl Name="PageHost" />
+  </DockPanel>
+</rice:RiceWindow>

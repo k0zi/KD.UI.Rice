@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>$(LibraryTargetFrameworks)</TargetFrameworks>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.5" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\KD.UI.Rice\KD.UI.Rice.csproj" />
+    <!-- The demo's samples cover every diagram type. -->
+    <Compile Include="..\..\samples\KD.UI.Rice.Demo\UmlSamples.cs" Link="UmlSamples.cs" />
+    <Compile Include="..\..\samples\KD.UI.Rice.Demo\MarkdownSamples.cs" Link="MarkdownSamples.cs" />
+    <Compile Include="..\..\samples\KD.UI.Rice.Demo\ChartSamples.cs" Link="ChartSamples.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+    <EmbeddedResource Include="TestData\*-examples.json" />
+  </ItemGroup>
+</Project>

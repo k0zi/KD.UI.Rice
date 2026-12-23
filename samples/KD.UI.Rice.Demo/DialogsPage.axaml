@@ -1,0 +1,52 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:rice="clr-namespace:KD.UI.Rice.Controls;assembly=KD.UI.Rice"
+             x:Class="KD.UI.Rice.Demo.DialogsPage">
+  <ScrollViewer>
+    <StackPanel Margin="24" Spacing="16" MaxWidth="560" HorizontalAlignment="Left">
+      <TextBlock FontSize="24" FontWeight="SemiBold" Text="Dialogs" />
+      <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource RiceForegroundMutedBrush}"
+                 Text="RiceDialog: frameless dialogs with the operating system's question / information / warning / error icons (Material icons where none can be loaded), standard or custom buttons, or a custom view with its view model. Drag a dialog by its background." />
+
+      <rice:RiceGroupBox Header="Icons">
+        <WrapPanel Name="IconButtons" ItemSpacing="8" LineSpacing="8" />
+      </rice:RiceGroupBox>
+
+      <rice:RiceGroupBox Header="Standard buttons">
+        <WrapPanel Name="ButtonSetButtons" ItemSpacing="8" LineSpacing="8" />
+      </rice:RiceGroupBox>
+
+      <rice:RiceGroupBox Header="Custom">
+        <WrapPanel ItemSpacing="8" LineSpacing="8">
+          <Button Name="CustomButtonsButton" Content="Custom buttons with commands" />
+          <Button Name="CustomViewButton" Content="View + view model" />
+        </WrapPanel>
+      </rice:RiceGroupBox>
+
+      <rice:RiceGroupBox Header="Inside the window">
+        <StackPanel Spacing="8">
+          <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource RiceForegroundMutedBrush}"
+                     Text="Where there is no second window (in a browser, on a phone) a dialog covers the window it belongs to. On the desktop it can be asked for." />
+          <WrapPanel ItemSpacing="8" LineSpacing="8">
+            <Button Name="OverlayButton" Content="Message" />
+            <Button Name="OverlayStackButton" Content="A dialog that opens another" />
+          </WrapPanel>
+        </StackPanel>
+      </rice:RiceGroupBox>
+
+      <rice:RiceGroupBox Header="Splash screen">
+        <StackPanel Spacing="8">
+          <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource RiceForegroundMutedBrush}"
+                     Text="RiceSplashScreen: the app's name and version while it starts; with a loading task, the current step and a progress bar at the bottom." />
+          <WrapPanel ItemSpacing="8" LineSpacing="8">
+            <Button Name="SplashButton" Content="Name and version" />
+            <Button Name="SplashIndeterminateButton" Content="Loading (indeterminate)" />
+            <Button Name="SplashPercentButton" Content="Loading (0–100 %)" />
+          </WrapPanel>
+        </StackPanel>
+      </rice:RiceGroupBox>
+
+      <TextBlock Name="ResultText" Foreground="{DynamicResource RiceForegroundMutedBrush}" Text="Result: –" />
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

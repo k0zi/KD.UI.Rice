@@ -1,0 +1,29 @@
+<Project>
+  <PropertyGroup>
+    <!-- The library and its tests build for all of these; the demo and the tools are apps and build for one of them
+         (e.g. -p:AppTargetFramework=net11.0 to try the other). -->
+    <LibraryTargetFrameworks>net10.0;net11.0</LibraryTargetFrameworks>
+    <AppTargetFramework Condition="'$(AppTargetFramework)' == ''">net10.0</AppTargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <AvaloniaVersion>12.1.3</AvaloniaVersion>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+  </PropertyGroup>
+
+  <!-- Version numbers come from version.json via Nerdbank.GitVersioning: <yy>.<month>.<git height>. -->
+  <ItemGroup>
+    <PackageReference Include="Nerdbank.GitVersioning" Version="3.10.94" PrivateAssets="all" Condition="!Exists('packages.config')" />
+  </ItemGroup>
+
+  <!-- Once per build (not per target framework): reminds to bump version.json to the current year.month (do not use "nbgv set-version", it drops publicReleaseRefSpec). -->
+  <Target Name="CheckCalendarVersion" BeforeTargets="Build" Condition="'$(MSBuildProjectName)' == 'KD.UI.Rice' and '$(TargetFramework)' == ''">
+    <PropertyGroup>
+      <_ExpectedCalendarVersion>$([System.DateTime]::Now.ToString("yy")).$([System.DateTime]::Now.Month)</_ExpectedCalendarVersion>
+      <_VersionJson>$([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)version.json'))</_VersionJson>
+      <_CurrentCalendarVersion>$([System.Text.RegularExpressions.Regex]::Match($(_VersionJson), '"version":\s*"([^"]+)"').Groups[1].Value)</_CurrentCalendarVersion>
+    </PropertyGroup>
+    <Warning Condition="'$(_CurrentCalendarVersion)' != '$(_ExpectedCalendarVersion)'"
+             Text="version.json is $(_CurrentCalendarVersion), the current month would be $(_ExpectedCalendarVersion)." />
+  </Target>
+</Project>

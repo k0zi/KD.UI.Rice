@@ -1,0 +1,117 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:rice="clr-namespace:KD.UI.Rice.Controls"
+        xmlns:mi="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia">
+  <!-- No band of its own: the window background (solid or gradient) runs on behind the title bar. -->
+  <Style Selector="rice|RiceTitleBar">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource RiceForegroundBrush}" />
+  </Style>
+
+  <!-- Flat icon buttons on the window background: the window buttons and the side menu toggle. -->
+  <Style Selector="Button.rice-titlebar, Button.rice-sidemenu-toggle">
+    <Setter Property="Width" Value="40" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Foreground" Value="{DynamicResource RiceForegroundBrush}" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+  </Style>
+  <Style Selector="Button.rice-sidemenu-toggle:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Foreground" Value="{DynamicResource RiceForegroundBrush}" />
+  </Style>
+
+  <Style Selector="Button.rice-titlebar">
+    <Setter Property="Height" Value="34" />
+    <Setter Property="CornerRadius" Value="0" />
+    <Setter Property="Focusable" Value="False" />
+  </Style>
+  <Style Selector="Button.rice-titlebar mi|MaterialIcon">
+    <Setter Property="Width" Value="18" />
+    <Setter Property="Height" Value="18" />
+  </Style>
+  <Style Selector="Button.rice-titlebar:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource RiceHoverBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource RiceForegroundBrush}" />
+  </Style>
+  <Style Selector="Button.rice-titlebar:pressed /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource RiceHoverStrongBrush}" />
+  </Style>
+  <Style Selector="Button.rice-titlebar.close:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource RiceDangerBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource RiceDangerForegroundBrush}" />
+  </Style>
+
+  <!--
+    Toolbars in the title bar (TitleBarContent / TitleBarRightContent): flat, rounded, the height of the bar's content.
+    Button.rice-titlebar-tool: an icon button; .success / .danger color its icon (Run, Stop).
+    ComboBox.rice-titlebar: a borderless drop-down ("Debug ▾", a run configuration).
+  -->
+  <Style Selector="Button.rice-titlebar-tool">
+    <Setter Property="MinWidth" Value="28" />
+    <Setter Property="Height" Value="28" />
+    <Setter Property="Padding" Value="6,0" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="CornerRadius" Value="6" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="Foreground" Value="{DynamicResource RiceForegroundBrush}" />
+  </Style>
+  <Style Selector="Button.rice-titlebar-tool mi|MaterialIcon">
+    <Setter Property="Width" Value="18" />
+    <Setter Property="Height" Value="18" />
+  </Style>
+  <Style Selector="Button.rice-titlebar-tool.success mi|MaterialIcon">
+    <Setter Property="Foreground" Value="{DynamicResource RiceSuccessBrush}" />
+  </Style>
+  <Style Selector="Button.rice-titlebar-tool.danger mi|MaterialIcon">
+    <Setter Property="Foreground" Value="{DynamicResource RiceDangerBrush}" />
+  </Style>
+  <Style Selector="Button.rice-titlebar-tool:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource RiceHoverBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource RiceForegroundBrush}" />
+  </Style>
+  <Style Selector="Button.rice-titlebar-tool:pressed /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource RiceHoverStrongBrush}" />
+  </Style>
+  <Style Selector="Button.rice-titlebar-tool:disabled mi|MaterialIcon">
+    <Setter Property="Opacity" Value="0.4" />
+  </Style>
+
+  <Style Selector="ComboBox.rice-titlebar">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="MinHeight" Value="28" />
+    <Setter Property="Height" Value="28" />
+    <Setter Property="Padding" Value="8,0,4,0" />
+    <Setter Property="CornerRadius" Value="6" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="ComboBox.rice-titlebar:pointerover /template/ Border#Background">
+    <Setter Property="Background" Value="{DynamicResource RiceHoverBrush}" />
+    <Setter Property="BorderThickness" Value="0" />
+  </Style>
+  <Style Selector="ComboBox.rice-titlebar:focus-visible /template/ Border#Background">
+    <Setter Property="BorderBrush" Value="{DynamicResource RiceAccentBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+  </Style>
+
+  <Style Selector="Button.rice-sidemenu-toggle">
+    <Setter Property="Height" Value="40" />
+    <Setter Property="Margin" Value="8,0" />
+    <Setter Property="CornerRadius" Value="8" />
+  </Style>
+  <Style Selector="Button.rice-sidemenu-toggle mi|MaterialIcon">
+    <Setter Property="Width" Value="20" />
+    <Setter Property="Height" Value="20" />
+  </Style>
+  <Style Selector="Button.rice-sidemenu-toggle:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource RiceSideMenuItemHoverBrush}" />
+  </Style>
+  <Style Selector="Button.rice-sidemenu-toggle:pressed /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource RiceSideMenuItemPressedBrush}" />
+  </Style>
+</Styles>

@@ -1,0 +1,195 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:rice="clr-namespace:KD.UI.Rice.Controls"
+                    xmlns:mi="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia">
+  <ControlTheme x:Key="{x:Type rice:RiceSideMenu}" TargetType="rice:RiceSideMenu">
+    <!-- No color of its own: the window background (solid or gradient) runs on behind the menu. -->
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource RiceForegroundBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource RiceBorderBrush}" />
+    <Setter Property="BorderThickness" Value="0,0,1,0" />
+    <Setter Property="Width" Value="{Binding $self.ExpandedWidth}" />
+    <Setter Property="ClipToBounds" Value="True" />
+    <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled" />
+    <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto" />
+    <Setter Property="Transitions">
+      <Transitions>
+        <DoubleTransition Property="Width" Duration="0:0:0.2">
+          <DoubleTransition.Easing>
+            <CubicEaseOut />
+          </DoubleTransition.Easing>
+        </DoubleTransition>
+      </Transitions>
+    </Setter>
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Background="{TemplateBinding Background}"
+                BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="{TemplateBinding BorderThickness}"
+                CornerRadius="{TemplateBinding CornerRadius}">
+          <DockPanel>
+            <DockPanel DockPanel.Dock="Top" Margin="0,8,0,4">
+              <Button Name="PART_CollapseButton" DockPanel.Dock="Left" Classes="rice-sidemenu-toggle"
+                      IsVisible="{TemplateBinding ShowCollapseButton}">
+                <mi:MaterialIcon Kind="Menu" />
+              </Button>
+              <ContentPresenter Name="PART_HeaderPresenter" VerticalAlignment="Center"
+                                Content="{TemplateBinding Header}"
+                                ContentTemplate="{TemplateBinding HeaderTemplate}"
+                                IsVisible="{TemplateBinding Header, Converter={x:Static ObjectConverters.IsNotNull}}" />
+            </DockPanel>
+
+            <ContentPresenter Name="PART_FooterPresenter" DockPanel.Dock="Bottom" Padding="8,4"
+                              BorderBrush="{DynamicResource RiceBorderBrush}" BorderThickness="0,1,0,0"
+                              Content="{TemplateBinding Footer}"
+                              ContentTemplate="{TemplateBinding FooterTemplate}"
+                              IsVisible="{TemplateBinding Footer, Converter={x:Static ObjectConverters.IsNotNull}}" />
+
+            <ScrollViewer Name="PART_ScrollViewer"
+                          HorizontalScrollBarVisibility="{TemplateBinding (ScrollViewer.HorizontalScrollBarVisibility)}"
+                          VerticalScrollBarVisibility="{TemplateBinding (ScrollViewer.VerticalScrollBarVisibility)}">
+              <ItemsPresenter Name="PART_ItemsPresenter" Margin="8,4"
+                              ItemsPanel="{TemplateBinding ItemsPanel}" />
+            </ScrollViewer>
+          </DockPanel>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+
+    <Style Selector="^:collapsed">
+      <Setter Property="Width" Value="{Binding $self.CollapsedWidth}" />
+      <Style Selector="^ /template/ ContentPresenter#PART_HeaderPresenter">
+        <Setter Property="Opacity" Value="0" />
+      </Style>
+    </Style>
+    <!-- Only the icons: nothing that opens the menu, and no gap where the (invisible) header would be. -->
+    <Style Selector="^:icononly">
+      <Style Selector="^ /template/ Button#PART_CollapseButton">
+        <Setter Property="IsVisible" Value="False" />
+      </Style>
+      <Style Selector="^ /template/ ContentPresenter#PART_HeaderPresenter">
+        <Setter Property="IsVisible" Value="False" />
+      </Style>
+    </Style>
+    <Style Selector="^ /template/ ContentPresenter#PART_HeaderPresenter">
+      <Setter Property="Transitions">
+        <Transitions>
+          <DoubleTransition Property="Opacity" Duration="0:0:0.15" />
+        </Transitions>
+      </Setter>
+    </Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type rice:RiceSideMenuItem}" TargetType="rice:RiceSideMenuItem">
+    <Setter Property="Background" Value="{DynamicResource RiceSideMenuItemBackgroundBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource RiceForegroundBrush}" />
+    <Setter Property="Margin" Value="0,2,0,0" />
+    <Setter Property="MinHeight" Value="40" />
+    <Setter Property="Padding" Value="0,0,12,0" />
+    <Setter Property="CornerRadius" Value="8" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <StackPanel>
+          <Border Name="PART_Header"
+                  Background="{TemplateBinding Background}"
+                  CornerRadius="{TemplateBinding CornerRadius}"
+                  MinHeight="{TemplateBinding MinHeight}"
+                  Padding="{TemplateBinding Padding}"
+                  Margin="0,0,0,2">
+            <Border.Transitions>
+              <Transitions>
+                <BrushTransition Property="Background" Duration="0:0:0.1" />
+              </Transitions>
+            </Border.Transitions>
+            <Panel>
+              <Border Name="PART_Indicator" Width="3" Height="18" CornerRadius="2"
+                      HorizontalAlignment="Left" VerticalAlignment="Center"
+                      Background="{DynamicResource RiceAccentBrush}" IsVisible="False" />
+              <Grid Name="PART_HeaderContent" ColumnDefinitions="40,*,Auto">
+                <rice:RiceIconPresenter Name="PART_IconPresenter" Width="20" Height="20"
+                                  HorizontalAlignment="Center" VerticalAlignment="Center"
+                                  Content="{TemplateBinding Icon}" />
+                <ContentPresenter Name="PART_HeaderPresenter" Grid.Column="1" Margin="4,0,0,0"
+                                  VerticalAlignment="Center"
+                                  Content="{TemplateBinding Header}"
+                                  ContentTemplate="{TemplateBinding HeaderTemplate}">
+                  <ContentPresenter.Transitions>
+                    <Transitions>
+                      <DoubleTransition Property="Opacity" Duration="0:0:0.15" />
+                    </Transitions>
+                  </ContentPresenter.Transitions>
+                </ContentPresenter>
+                <mi:MaterialIcon Name="PART_Chevron" Grid.Column="2" Kind="ChevronDown" Width="16" Height="16"
+                                 Margin="4,0,0,0" VerticalAlignment="Center" IsVisible="False">
+                  <mi:MaterialIcon.Transitions>
+                    <Transitions>
+                      <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.15" />
+                      <DoubleTransition Property="Opacity" Duration="0:0:0.15" />
+                    </Transitions>
+                  </mi:MaterialIcon.Transitions>
+                </mi:MaterialIcon>
+              </Grid>
+            </Panel>
+          </Border>
+          <ItemsPresenter Name="PART_ItemsPresenter" IsVisible="False"
+                          ItemsPanel="{TemplateBinding ItemsPanel}" />
+        </StackPanel>
+      </ControlTemplate>
+    </Setter>
+
+    <!-- The item contains its sub items, so the row's own states are matched on PART_Header. -->
+    <Style Selector="^ /template/ Border#PART_Header:pointerover">
+      <Setter Property="Background" Value="{DynamicResource RiceSideMenuItemHoverBrush}" />
+    </Style>
+    <Style Selector="^:pressed /template/ Border#PART_Header:pointerover">
+      <Setter Property="Background" Value="{DynamicResource RiceSideMenuItemPressedBrush}" />
+    </Style>
+    <Style Selector="^:selected">
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Style Selector="^ /template/ Border#PART_Header">
+        <Setter Property="Background" Value="{DynamicResource RiceSideMenuItemSelectedBrush}" />
+      </Style>
+      <Style Selector="^ /template/ Border#PART_Header:pointerover">
+        <Setter Property="Background" Value="{DynamicResource RiceSideMenuItemSelectedHoverBrush}" />
+      </Style>
+    </Style>
+    <!-- Indicator and accent icon on the selected item; a closed parent (or the collapsed menu) shows them too
+         when one of its sub items is selected. -->
+    <Style Selector="^:selected, ^:childselected:not(:expanded), ^:childselected:collapsed">
+      <Style Selector="^ /template/ Border#PART_Indicator">
+        <Setter Property="IsVisible" Value="True" />
+      </Style>
+      <Style Selector="^ /template/ ContentPresenter#PART_IconPresenter">
+        <Setter Property="Foreground" Value="{DynamicResource RiceAccentBrush}" />
+      </Style>
+    </Style>
+    <Style Selector="^:haschildren /template/ mi|MaterialIcon#PART_Chevron">
+      <Setter Property="IsVisible" Value="True" />
+    </Style>
+    <Style Selector="^:expanded">
+      <Style Selector="^ /template/ mi|MaterialIcon#PART_Chevron">
+        <Setter Property="RenderTransform" Value="rotate(180deg)" />
+      </Style>
+      <Style Selector="^ /template/ ItemsPresenter#PART_ItemsPresenter">
+        <Setter Property="IsVisible" Value="True" />
+      </Style>
+    </Style>
+    <Style Selector="^:disabled">
+      <Setter Property="Foreground" Value="{DynamicResource RiceForegroundMutedBrush}" />
+      <Setter Property="Opacity" Value="0.6" />
+    </Style>
+    <Style Selector="^:collapsed">
+      <Style Selector="^ /template/ ContentPresenter#PART_HeaderPresenter">
+        <Setter Property="Opacity" Value="0" />
+      </Style>
+      <Style Selector="^ /template/ mi|MaterialIcon#PART_Chevron">
+        <Setter Property="Opacity" Value="0" />
+      </Style>
+      <!-- Only the icons fit, the sub items open with the menu. -->
+      <Style Selector="^ /template/ ItemsPresenter#PART_ItemsPresenter">
+        <Setter Property="IsVisible" Value="False" />
+      </Style>
+    </Style>
+  </ControlTheme>
+</ResourceDictionary>

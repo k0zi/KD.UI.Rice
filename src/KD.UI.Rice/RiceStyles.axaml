@@ -1,0 +1,62 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:mi="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
+        x:Class="KD.UI.Rice.RiceStyles">
+  <FluentTheme />
+  <mi:MaterialIconStyles />
+
+  <Styles.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceInclude Source="avares://KD.UI.Rice/Controls/RiceWindow.Theme.axaml" />
+        <ResourceInclude Source="avares://KD.UI.Rice/Controls/RiceGradientBackground.Theme.axaml" />
+        <ResourceInclude Source="avares://KD.UI.Rice/Controls/RiceSideMenu.Theme.axaml" />
+        <ResourceInclude Source="avares://KD.UI.Rice/Controls/RiceActivityBar.Theme.axaml" />
+        <ResourceInclude Source="avares://KD.UI.Rice/Controls/RiceChat.Theme.axaml" />
+        <ResourceInclude Source="avares://KD.UI.Rice/Controls/AiChat/RiceAiChat.Theme.axaml" />
+        <ResourceInclude Source="avares://KD.UI.Rice/Controls/RiceGroupBox.Theme.axaml" />
+        <ResourceInclude Source="avares://KD.UI.Rice/Controls/RiceCard.Theme.axaml" />
+        <ResourceInclude Source="avares://KD.UI.Rice/Controls/RiceProgressRing.Theme.axaml" />
+        <ResourceInclude Source="avares://KD.UI.Rice/Controls/RiceProgressBar.Theme.axaml" />
+        <ResourceInclude Source="avares://KD.UI.Rice/Controls/RiceSpinner.Theme.axaml" />
+        <ResourceInclude Source="avares://KD.UI.Rice/Controls/RiceLoadingOverlay.Theme.axaml" />
+        <ResourceInclude Source="avares://KD.UI.Rice/Controls/Uml/UmlDiagramView.Theme.axaml" />
+        <ResourceInclude Source="avares://KD.UI.Rice/Controls/Markdowns/MarkdownView.Theme.axaml" />
+        <ResourceInclude Source="avares://KD.UI.Rice/Controls/Markdowns/MermaidView.Theme.axaml" />
+        <ResourceInclude Source="avares://KD.UI.Rice/Controls/Charts/RiceCharts.Theme.axaml" />
+        <ResourceInclude Source="avares://KD.UI.Rice/Notifications/RiceToastItem.Theme.axaml" />
+        <ResourceInclude Source="avares://KD.UI.Rice/Controls/RiceInfoBar.Theme.axaml" />
+        <ResourceInclude Source="avares://KD.UI.Rice/Controls/RiceEmptyState.Theme.axaml" />
+        <ResourceInclude Source="avares://KD.UI.Rice/Controls/RiceBreadcrumb.Theme.axaml" />
+        <ResourceInclude Source="avares://KD.UI.Rice/Controls/RiceStatusBar.Theme.axaml" />
+        <ResourceInclude Source="avares://KD.UI.Rice/Controls/RiceSegmentedControl.Theme.axaml" />
+        <ResourceInclude Source="avares://KD.UI.Rice/Controls/RiceSkeleton.Theme.axaml" />
+        <ResourceInclude Source="avares://KD.UI.Rice/Controls/RiceCommandPalette.Theme.axaml" />
+        <ResourceInclude Source="avares://KD.UI.Rice/Controls/RicePropertyGrid.Theme.axaml" />
+        <ResourceInclude Source="avares://KD.UI.Rice/Controls/RiceTabView.Theme.axaml" />
+        <ResourceInclude Source="avares://KD.UI.Rice/Controls/RiceRibbon.Theme.axaml" />
+        <ResourceInclude Source="avares://KD.UI.Rice/Controls/RiceTimeline.Theme.axaml" />
+        <ResourceInclude Source="avares://KD.UI.Rice/Controls/RiceKanbanBoard.Theme.axaml" />
+        <ResourceInclude Source="avares://KD.UI.Rice/Controls/RiceCodeEditor.Theme.axaml" />
+        <ResourceInclude Source="avares://KD.UI.Rice/Controls/Code/RiceCodeView.Theme.axaml" />
+        <ResourceInclude Source="avares://KD.UI.Rice/Controls/RiceDockLayout.Theme.axaml" />
+        <ResourceInclude Source="avares://KD.UI.Rice/Controls/Diffs/RiceDiffView.Theme.axaml" />
+        <ResourceInclude Source="avares://KD.UI.Rice/Controls/Scheduling/RiceScheduler.Theme.axaml" />
+        <ResourceInclude Source="avares://KD.UI.Rice/Controls/Scheduling/RiceResourceTimeline.Theme.axaml" />
+        <ResourceInclude Source="avares://KD.UI.Rice/Controls/OrgCharts/RiceOrgChart.Theme.axaml" />
+        <ResourceInclude Source="avares://KD.UI.Rice/Controls/Pivot/RicePivotGrid.Theme.axaml" />
+      </ResourceDictionary.MergedDictionaries>
+      <!-- Fluent's corner radius for text boxes, combo boxes, check boxes, ... -->
+      <CornerRadius x:Key="ControlCornerRadius">6</CornerRadius>
+      <!-- Buttons, toggle / repeat / drop down / split buttons: a bit rounder than the inputs. -->
+      <CornerRadius x:Key="RiceButtonCornerRadius">8</CornerRadius>
+    </ResourceDictionary>
+  </Styles.Resources>
+
+  <StyleInclude Source="avares://KD.UI.Rice/Controls/RiceTitleBar.Styles.axaml" />
+  <StyleInclude Source="avares://KD.UI.Rice/Controls/Scheduling/RiceScheduler.Styles.axaml" />
+  <StyleInclude Source="avares://KD.UI.Rice/Controls/RiceDockLayout.Styles.axaml" />
+  <StyleInclude Source="avares://KD.UI.Rice/Controls/RiceGradient.Styles.axaml" />
+  <StyleInclude Source="avares://KD.UI.Rice/Controls/Markdowns/MarkdownView.Styles.axaml" />
+  <StyleInclude Source="avares://KD.UI.Rice/Controls/RiceShrinkPanel.Styles.axaml" />
+</Styles>

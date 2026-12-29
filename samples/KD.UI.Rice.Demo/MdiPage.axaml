@@ -1,0 +1,28 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:rice="clr-namespace:KD.UI.Rice.Controls;assembly=KD.UI.Rice"
+             x:Class="KD.UI.Rice.Demo.MdiPage">
+  <DockPanel Margin="24">
+    <StackPanel DockPanel.Dock="Top" Spacing="12" Margin="0,0,0,12">
+      <TextBlock FontSize="24" FontWeight="SemiBold" Text="MDI host" />
+      <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource RiceForegroundMutedBrush}"
+                 Text="RiceMdiHost holds child windows inside the window (MDI). Drag a title bar to move a window, an edge to resize it, double click the title to maximize it. Ctrl+F6 goes to the next window, Ctrl+F4 closes it; the Window menu arranges them and lists them." />
+    </StackPanel>
+    <Border BorderBrush="{DynamicResource RiceBorderBrush}" BorderThickness="1" CornerRadius="6" ClipToBounds="True">
+      <DockPanel>
+        <Menu DockPanel.Dock="Top" Background="{DynamicResource RiceSurfaceBrush}">
+          <MenuItem Header="_File">
+            <MenuItem Name="NewItem" Header="_New document" InputGesture="Ctrl+N" />
+            <MenuItem Name="NewNotesItem" Header="New _notes" />
+          </MenuItem>
+          <MenuItem Name="WindowMenu" Header="_Window" />
+        </Menu>
+        <Border DockPanel.Dock="Bottom" Padding="10,4" Background="{DynamicResource RiceSurfaceBrush}"
+                BorderBrush="{DynamicResource RiceBorderBrush}" BorderThickness="0,1,0,0">
+          <TextBlock Name="Status" Foreground="{DynamicResource RiceForegroundMutedBrush}" />
+        </Border>
+        <rice:RiceMdiHost Name="Host" MinHeight="420" />
+      </DockPanel>
+    </Border>
+  </DockPanel>
+</UserControl>

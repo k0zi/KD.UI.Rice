@@ -1,6 +1,6 @@
 # RiceGroupBox
 
-Frame around related controls with the title on the top line, like the WinForms `GroupBox`. The line is cut where the
+Frame around related controls with the title on the top line. The line is cut where the
 title is (it is drawn with a gap, not hidden behind a painted background), so the group box works on any background.
 
 <picture>

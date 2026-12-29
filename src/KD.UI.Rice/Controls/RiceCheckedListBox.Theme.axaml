@@ -1,0 +1,98 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:rice="clr-namespace:KD.UI.Rice.Controls"
+                    xmlns:root="clr-namespace:KD.UI.Rice">
+  <ControlTheme x:Key="{x:Type rice:RiceCheckedListBox}" TargetType="rice:RiceCheckedListBox">
+    <Setter Property="Foreground" Value="{DynamicResource RiceForegroundBrush}" />
+    <Setter Property="Background" Value="{DynamicResource RiceSurfaceBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource RiceBorderBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="6" />
+    <Setter Property="Padding" Value="2" />
+    <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled" />
+    <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto" />
+    <!-- Not virtualized: the filter hides items. -->
+    <Setter Property="ItemsPanel">
+      <ItemsPanelTemplate>
+        <StackPanel />
+      </ItemsPanelTemplate>
+    </Setter>
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Name="PART_Root"
+                Background="{TemplateBinding Background}"
+                BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="{TemplateBinding BorderThickness}"
+                CornerRadius="{TemplateBinding CornerRadius}"
+                ClipToBounds="True">
+          <DockPanel>
+            <TextBox Name="PART_Filter" DockPanel.Dock="Top" Margin="6,6,6,2" Classes="clearButton"
+                     IsVisible="{TemplateBinding ShowFilter}"
+                     PlaceholderText="{x:Static root:RiceStrings.CheckedListFilter}"
+                     Text="{Binding FilterText, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}" />
+            <Border Name="PART_SelectAllHost" DockPanel.Dock="Top" IsVisible="{TemplateBinding ShowSelectAll}"
+                    BorderBrush="{DynamicResource RiceBorderBrush}" BorderThickness="0,0,0,1" Padding="10,2">
+              <CheckBox Name="PART_SelectAll" Content="{TemplateBinding SelectAllText}" IsThreeState="True" />
+            </Border>
+            <Panel>
+              <ScrollViewer Name="PART_ScrollViewer"
+                            HorizontalScrollBarVisibility="{TemplateBinding (ScrollViewer.HorizontalScrollBarVisibility)}"
+                            VerticalScrollBarVisibility="{TemplateBinding (ScrollViewer.VerticalScrollBarVisibility)}">
+                <ItemsPresenter Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}"
+                                Margin="{TemplateBinding Padding}" />
+              </ScrollViewer>
+              <TextBlock Name="PART_NoMatches" IsVisible="False" Margin="12" HorizontalAlignment="Center"
+                         Foreground="{DynamicResource RiceForegroundMutedBrush}"
+                         Text="{x:Static root:RiceStrings.CheckedListNoMatches}" />
+            </Panel>
+          </DockPanel>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:no-matches /template/ TextBlock#PART_NoMatches">
+      <Setter Property="IsVisible" Value="True" />
+    </Style>
+    <Style Selector="^:disabled">
+      <Setter Property="Opacity" Value="0.6" />
+    </Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type rice:RiceCheckedListBoxItem}" TargetType="rice:RiceCheckedListBoxItem">
+    <Setter Property="Foreground" Value="{DynamicResource RiceForegroundBrush}" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="4" />
+    <Setter Property="Padding" Value="8,0" />
+    <Setter Property="MinHeight" Value="30" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Name="PART_Root"
+                Background="{TemplateBinding Background}"
+                BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="{TemplateBinding BorderThickness}"
+                CornerRadius="{TemplateBinding CornerRadius}"
+                Padding="{TemplateBinding Padding}">
+          <DockPanel>
+            <CheckBox Name="PART_Check" DockPanel.Dock="Left" Focusable="False" MinWidth="0" Margin="0,0,6,0"
+                      VerticalAlignment="Center" />
+            <ContentPresenter Name="PART_ContentPresenter" VerticalAlignment="Center"
+                              Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" />
+          </DockPanel>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:pointerover">
+      <Setter Property="Background" Value="{DynamicResource RiceHoverBrush}" />
+    </Style>
+    <Style Selector="^:selected">
+      <Setter Property="Background" Value="{DynamicResource RiceSelectedRowBrush}" />
+    </Style>
+    <Style Selector="^:focus-visible">
+      <Setter Property="BorderBrush" Value="{DynamicResource RiceAccentBrush}" />
+    </Style>
+    <Style Selector="^:disabled">
+      <Setter Property="Opacity" Value="0.5" />
+    </Style>
+  </ControlTheme>
+</ResourceDictionary>

@@ -1,0 +1,128 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:mi="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
+                    xmlns:rice="clr-namespace:KD.UI.Rice.Controls">
+  <ControlTheme x:Key="{x:Type rice:RiceMdiHost}" TargetType="rice:RiceMdiHost">
+    <Setter Property="Background" Value="{DynamicResource RiceSurfaceAltBrush}" />
+    <Setter Property="ClipToBounds" Value="True" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Background="{TemplateBinding Background}"
+                BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="{TemplateBinding BorderThickness}"
+                CornerRadius="{TemplateBinding CornerRadius}"
+                Padding="{TemplateBinding Padding}"
+                ClipToBounds="True">
+          <ItemsPresenter Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}" />
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </ControlTheme>
+
+  <ControlTheme x:Key="RiceMdiCaptionButtonTheme" TargetType="Button">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource RiceForegroundMutedBrush}" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Width" Value="28" />
+    <Setter Property="Height" Value="24" />
+    <Setter Property="CornerRadius" Value="4" />
+    <Setter Property="Focusable" Value="False" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Background="{TemplateBinding Background}" CornerRadius="{TemplateBinding CornerRadius}">
+          <ContentPresenter Content="{TemplateBinding Content}" HorizontalAlignment="Center" VerticalAlignment="Center"
+                            Foreground="{TemplateBinding Foreground}" />
+        </Border>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:pointerover">
+      <Setter Property="Background" Value="{DynamicResource RiceHoverBrush}" />
+      <Setter Property="Foreground" Value="{DynamicResource RiceForegroundBrush}" />
+    </Style>
+    <Style Selector="^.close:pointerover">
+      <Setter Property="Background" Value="{DynamicResource RiceDangerBrush}" />
+      <Setter Property="Foreground" Value="{DynamicResource RiceDangerForegroundBrush}" />
+    </Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type rice:RiceMdiWindow}" TargetType="rice:RiceMdiWindow">
+    <Setter Property="Background" Value="{DynamicResource RiceSurfaceBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource RiceForegroundBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource RiceBorderBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="8" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Name="PART_Frame"
+                Background="{TemplateBinding Background}"
+                BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="{TemplateBinding BorderThickness}"
+                CornerRadius="{TemplateBinding CornerRadius}"
+                BoxShadow="0 4 14 0 #22000000"
+                ClipToBounds="True">
+          <DockPanel>
+            <Border Name="PART_TitleBar" DockPanel.Dock="Top" Height="30" Padding="10,0,3,0"
+                    Background="{DynamicResource RiceSurfaceAltBrush}"
+                    BorderBrush="{DynamicResource RiceBorderBrush}" BorderThickness="0,0,0,1">
+              <DockPanel>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center" Spacing="1">
+                  <Button Name="PART_MinimizeButton" Theme="{StaticResource RiceMdiCaptionButtonTheme}"
+                          IsVisible="{TemplateBinding CanMinimize}">
+                    <mi:MaterialIcon Name="PART_MinimizeIcon" Kind="WindowMinimize" Width="14" Height="14" />
+                  </Button>
+                  <Button Name="PART_MaximizeButton" Theme="{StaticResource RiceMdiCaptionButtonTheme}"
+                          IsVisible="{TemplateBinding CanMaximize}">
+                    <mi:MaterialIcon Name="PART_MaximizeIcon" Kind="WindowMaximize" Width="14" Height="14" />
+                  </Button>
+                  <Button Name="PART_CloseButton" Classes="close" Theme="{StaticResource RiceMdiCaptionButtonTheme}"
+                          IsVisible="{TemplateBinding CanClose}">
+                    <mi:MaterialIcon Kind="WindowClose" Width="14" Height="14" />
+                  </Button>
+                </StackPanel>
+                <rice:RiceIconPresenter Name="PART_IconPresenter" DockPanel.Dock="Left" Width="16" Height="16" Margin="0,0,8,0"
+                                        VerticalAlignment="Center" Content="{TemplateBinding Icon}"
+                                        IsVisible="{TemplateBinding Icon, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                <TextBlock Name="PART_Title" Text="{TemplateBinding Title}" VerticalAlignment="Center"
+                           TextTrimming="CharacterEllipsis" Foreground="{DynamicResource RiceForegroundMutedBrush}" />
+              </DockPanel>
+            </Border>
+            <ContentPresenter Name="PART_ContentPresenter"
+                              Content="{TemplateBinding Content}"
+                              ContentTemplate="{TemplateBinding ContentTemplate}"
+                              Padding="{TemplateBinding Padding}"
+                              HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                              VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+          </DockPanel>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:active /template/ Border#PART_Frame">
+      <Setter Property="BorderBrush" Value="{DynamicResource RiceAccentBrush}" />
+      <Setter Property="BoxShadow" Value="0 8 24 0 #33000000" />
+    </Style>
+    <Style Selector="^:active /template/ TextBlock#PART_Title">
+      <Setter Property="Foreground" Value="{DynamicResource RiceForegroundBrush}" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="^:maximized /template/ Border#PART_Frame">
+      <Setter Property="CornerRadius" Value="0" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="BoxShadow" Value="none" />
+    </Style>
+    <Style Selector="^:maximized /template/ mi|MaterialIcon#PART_MaximizeIcon">
+      <Setter Property="Kind" Value="WindowRestore" />
+    </Style>
+    <Style Selector="^:minimized /template/ mi|MaterialIcon#PART_MinimizeIcon">
+      <Setter Property="Kind" Value="WindowRestore" />
+    </Style>
+    <Style Selector="^:minimized /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
+    <Style Selector="^:minimized /template/ Border#PART_TitleBar">
+      <Setter Property="BorderThickness" Value="0" />
+    </Style>
+    <Style Selector="^:minimized /template/ Border#PART_Frame">
+      <Setter Property="CornerRadius" Value="6" />
+    </Style>
+  </ControlTheme>
+</ResourceDictionary>

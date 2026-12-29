@@ -1,0 +1,28 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:rice="clr-namespace:KD.UI.Rice.Controls;assembly=KD.UI.Rice"
+             x:Class="KD.UI.Rice.Demo.ImageViewerPage">
+  <DockPanel Margin="24">
+    <StackPanel DockPanel.Dock="Top" Spacing="12" Margin="0,0,0,12">
+      <TextBlock FontSize="24" FontWeight="SemiBold" Text="Image viewer" />
+      <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource RiceForegroundMutedBrush}"
+                 Text="RiceImageViewer shows an image that zooms and pans. The wheel zooms around the pointer, drag to pan, double click for the actual size or to fit. Keys: + / − zoom, 0 fits, 1 actual size, arrows pan. From 400% the pixels are drawn sharp." />
+      <WrapPanel ItemSpacing="16" LineSpacing="8">
+        <rice:RiceSegmentedControl Name="SizeModes" SelectedIndex="2">
+          <rice:RiceSegmentedItem Content="Normal" />
+          <rice:RiceSegmentedItem Content="Stretch" />
+          <rice:RiceSegmentedItem Content="Zoom" />
+          <rice:RiceSegmentedItem Content="Center" />
+        </rice:RiceSegmentedControl>
+        <ComboBox Name="Images" SelectedIndex="0" VerticalAlignment="Center">
+          <ComboBoxItem Content="App icon (1254 × 1254)" />
+          <ComboBoxItem Content="Pixel art (24 × 24)" />
+        </ComboBox>
+        <CheckBox Name="Checkerboard" Content="Checkerboard" IsChecked="True" VerticalAlignment="Center" />
+        <TextBlock Name="Info" VerticalAlignment="Center" Foreground="{DynamicResource RiceForegroundMutedBrush}" />
+      </WrapPanel>
+    </StackPanel>
+    <rice:RiceImageViewer Name="Viewer" MinHeight="360" CornerRadius="6" BorderThickness="1"
+                          BorderBrush="{DynamicResource RiceBorderBrush}" ShowCheckerboard="True" />
+  </DockPanel>
+</UserControl>

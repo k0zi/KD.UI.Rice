@@ -1,0 +1,92 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:mi="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
+                    xmlns:rice="clr-namespace:KD.UI.Rice"
+                    xmlns:controls="clr-namespace:KD.UI.Rice.Controls">
+  <ControlTheme x:Key="{x:Type controls:RiceDateTimePicker}" TargetType="controls:RiceDateTimePicker">
+    <Setter Property="Foreground" Value="{DynamicResource TextControlForeground}" />
+    <Setter Property="Background" Value="{DynamicResource TextControlBackground}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource TextControlBorderBrush}" />
+    <Setter Property="BorderThickness" Value="{DynamicResource TextControlBorderThemeThickness}" />
+    <Setter Property="CornerRadius" Value="{DynamicResource ControlCornerRadius}" />
+    <Setter Property="Padding" Value="8,0,4,0" />
+    <Setter Property="MinHeight" Value="32" />
+    <Setter Property="HorizontalAlignment" Value="Left" />
+    <Setter Property="Cursor" Value="IBeam" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Panel>
+          <Border Name="PART_Border"
+                  Background="{TemplateBinding Background}"
+                  BorderBrush="{TemplateBinding BorderBrush}"
+                  BorderThickness="{TemplateBinding BorderThickness}"
+                  CornerRadius="{TemplateBinding CornerRadius}"
+                  MinHeight="{TemplateBinding MinHeight}"
+                  Padding="{TemplateBinding Padding}">
+            <DockPanel>
+              <CheckBox Name="PART_Check" DockPanel.Dock="Left" Focusable="False" MinWidth="0" Margin="0,0,6,0" Padding="0"
+                        VerticalAlignment="Center" Cursor="Arrow" IsVisible="{TemplateBinding ShowCheckBox}" />
+              <Button Name="PART_DropDownButton" DockPanel.Dock="Right" Focusable="False" Cursor="Arrow"
+                      Background="Transparent" BorderThickness="0" Padding="4" Margin="4,0,0,0" MinWidth="0" MinHeight="0"
+                      VerticalAlignment="Center" CornerRadius="4"
+                      ToolTip.Tip="{x:Static rice:RiceStrings.DateTimePickerOpen}">
+                <mi:MaterialIcon Kind="CalendarMonthOutline" Width="16" Height="16"
+                                 Foreground="{DynamicResource RiceForegroundMutedBrush}" />
+              </Button>
+              <ButtonSpinner Name="PART_Spinner" DockPanel.Dock="Right" Focusable="False" IsVisible="False" Cursor="Arrow"
+                             Background="Transparent" BorderThickness="0" Padding="0" Margin="4,0,0,0" MinWidth="0"
+                             VerticalAlignment="Stretch" ShowButtonSpinner="True" />
+              <StackPanel Name="PART_Segments" Orientation="Horizontal" VerticalAlignment="Center" />
+            </DockPanel>
+          </Border>
+          <Popup Name="PART_Popup" PlacementTarget="{Binding #PART_Border}" Placement="BottomEdgeAlignedLeft"
+                 IsLightDismissEnabled="True" VerticalOffset="4"
+                 IsOpen="{TemplateBinding IsDropDownOpen, Mode=TwoWay}">
+            <Border Background="{DynamicResource RiceSurfaceBrush}" BorderBrush="{DynamicResource RiceBorderBrush}"
+                    BorderThickness="1" CornerRadius="8" Padding="8" BoxShadow="0 8 24 0 #30000000">
+              <StackPanel Spacing="8">
+                <Calendar Name="PART_Calendar" SelectionMode="SingleDate" />
+                <StackPanel Name="PART_TimeRow" Orientation="Horizontal" Spacing="4" HorizontalAlignment="Center">
+                  <mi:MaterialIcon Kind="ClockOutline" Width="16" Height="16" Margin="0,0,4,0" VerticalAlignment="Center"
+                                   Foreground="{DynamicResource RiceForegroundMutedBrush}" />
+                  <NumericUpDown Name="PART_Hour" Minimum="0" Maximum="23" Increment="1" FormatString="00" MinWidth="90" />
+                  <TextBlock Text=":" VerticalAlignment="Center" />
+                  <NumericUpDown Name="PART_Minute" Minimum="0" Maximum="59" Increment="1" FormatString="00" MinWidth="90" />
+                  <TextBlock Text=":" VerticalAlignment="Center" IsVisible="{Binding #PART_Second.IsVisible}" />
+                  <NumericUpDown Name="PART_Second" Minimum="0" Maximum="59" Increment="1" FormatString="00" MinWidth="90" />
+                </StackPanel>
+                <Button Name="PART_Today" HorizontalAlignment="Right" />
+              </StackPanel>
+            </Border>
+          </Popup>
+        </Panel>
+      </ControlTemplate>
+    </Setter>
+
+    <Style Selector="^:unchecked /template/ StackPanel#PART_Segments">
+      <Setter Property="Opacity" Value="0.5" />
+    </Style>
+    <Style Selector="^:updown /template/ Button#PART_DropDownButton">
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
+    <Style Selector="^:updown /template/ ButtonSpinner#PART_Spinner">
+      <Setter Property="IsVisible" Value="True" />
+    </Style>
+    <Style Selector="^ /template/ Button#PART_DropDownButton:pointerover">
+      <Setter Property="Background" Value="{DynamicResource RiceHoverBrush}" />
+    </Style>
+
+    <Style Selector="^:pointerover /template/ Border#PART_Border">
+      <Setter Property="Background" Value="{DynamicResource TextControlBackgroundPointerOver}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource TextControlBorderBrushPointerOver}" />
+    </Style>
+    <Style Selector="^:focus-within /template/ Border#PART_Border">
+      <Setter Property="Background" Value="{DynamicResource TextControlBackgroundFocused}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource TextControlBorderBrushFocused}" />
+      <Setter Property="BorderThickness" Value="{DynamicResource TextControlBorderThemeThicknessFocused}" />
+    </Style>
+    <Style Selector="^:disabled">
+      <Setter Property="Opacity" Value="0.5" />
+    </Style>
+  </ControlTheme>
+</ResourceDictionary>

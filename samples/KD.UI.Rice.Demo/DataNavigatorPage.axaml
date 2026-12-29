@@ -1,0 +1,47 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:rice="clr-namespace:KD.UI.Rice.Controls;assembly=KD.UI.Rice"
+             xmlns:icons="clr-namespace:Material.Icons;assembly=Material.Icons"
+             x:Class="KD.UI.Rice.Demo.DataNavigatorPage">
+  <ScrollViewer>
+    <StackPanel Margin="24" Spacing="16" MaxWidth="860" HorizontalAlignment="Left">
+      <TextBlock FontSize="24" FontWeight="SemiBold" Text="Data navigator and domain up-down" />
+      <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource RiceForegroundMutedBrush}"
+                 Text="RiceDataNavigator is a tool bar that moves through a list, adds and deletes items. Its current item follows the list below, and the form shows it. RiceDomainUpDown steps through a list of texts." />
+      <Border BorderBrush="{DynamicResource RiceBorderBrush}" BorderThickness="1" CornerRadius="6" ClipToBounds="True"
+              Background="{DynamicResource RiceSurfaceBrush}">
+        <DockPanel>
+          <Border DockPanel.Dock="Top" BorderBrush="{DynamicResource RiceBorderBrush}" BorderThickness="0,0,0,1">
+            <rice:RiceDataNavigator Name="Navigator">
+              <Separator />
+              <rice:RiceToolBarButton Name="ShuffleButton" Icon="{x:Static icons:MaterialIconKind.Shuffle}" Content="Random person" />
+            </rice:RiceDataNavigator>
+          </Border>
+          <Grid ColumnDefinitions="220,*" Height="300">
+            <ListBox Name="People" BorderBrush="{DynamicResource RiceBorderBrush}" BorderThickness="0,0,1,0" />
+            <Grid Grid.Column="1" Margin="20,16" ColumnDefinitions="110,240" RowDefinitions="Auto,Auto,Auto,Auto,Auto" RowSpacing="12"
+                  VerticalAlignment="Top">
+              <TextBlock Text="Name" VerticalAlignment="Center" />
+              <TextBox Name="NameBox" Grid.Column="1" />
+              <TextBlock Grid.Row="1" Text="Shirt size" VerticalAlignment="Center" />
+              <rice:RiceDomainUpDown Name="SizeBox" Grid.Row="1" Grid.Column="1" IsReadOnly="True" Wrap="True">
+                <x:String>XS</x:String>
+                <x:String>S</x:String>
+                <x:String>M</x:String>
+                <x:String>L</x:String>
+                <x:String>XL</x:String>
+                <x:String>XXL</x:String>
+              </rice:RiceDomainUpDown>
+              <TextBlock Grid.Row="2" Text="Team" VerticalAlignment="Center" />
+              <rice:RiceDomainUpDown Name="TeamBox" Grid.Row="2" Grid.Column="1" IsSorted="True" PlaceholderText="Type or pick a team" />
+              <TextBlock Grid.Row="3" Text="Birthday" VerticalAlignment="Center" />
+              <rice:RiceDateTimePicker Name="BirthdayBox" Grid.Row="3" Grid.Column="1" ShowCheckBox="True" HorizontalAlignment="Stretch" />
+              <TextBlock Name="Hint" Grid.Row="4" Grid.ColumnSpan="2" TextWrapping="Wrap" Foreground="{DynamicResource RiceForegroundMutedBrush}"
+                         Text="Shirt size is read only: type a letter to find a size. Team takes any text; one that is in the list selects it." />
+            </Grid>
+          </Grid>
+        </DockPanel>
+      </Border>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

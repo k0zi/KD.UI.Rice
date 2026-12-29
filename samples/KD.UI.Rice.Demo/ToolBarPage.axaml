@@ -1,0 +1,140 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:rice="clr-namespace:KD.UI.Rice.Controls;assembly=KD.UI.Rice"
+             xmlns:icons="clr-namespace:Material.Icons;assembly=Material.Icons"
+             xmlns:mi="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
+             x:Class="KD.UI.Rice.Demo.ToolBarPage">
+  <DockPanel>
+    <!-- A tray at the top of the page: drag a bar by its grip, right click to hide one. -->
+    <rice:RiceToolBarTray Name="Tray" DockPanel.Dock="Top">
+      <rice:RiceToolBar Header="Standard" Band="0" BandIndex="0">
+        <rice:RiceToolBarButton Name="NewButton" Icon="{x:Static icons:MaterialIconKind.FileOutline}" Content="New"
+                                DisplayStyle="Icon" HotKey="Ctrl+N" />
+        <rice:RiceToolBarButton Icon="{x:Static icons:MaterialIconKind.FolderOpenOutline}" Content="Open" DisplayStyle="Icon" />
+        <rice:RiceToolBarButton Icon="{x:Static icons:MaterialIconKind.ContentSaveOutline}" Content="Save" DisplayStyle="Icon" />
+        <Separator />
+        <rice:RiceToolBarButton Icon="{x:Static icons:MaterialIconKind.ContentCut}" Content="Cut" DisplayStyle="Icon" />
+        <rice:RiceToolBarButton Icon="{x:Static icons:MaterialIconKind.ContentCopy}" Content="Copy" DisplayStyle="Icon" />
+        <rice:RiceToolBarButton Icon="{x:Static icons:MaterialIconKind.ContentPaste}" Content="Paste" DisplayStyle="Icon" />
+        <Separator />
+        <rice:RiceToolBarSplitButton Name="UndoButton" Icon="{x:Static icons:MaterialIconKind.Undo}" Content="Undo" DisplayStyle="Icon">
+          <rice:RiceToolBarSplitButton.Flyout>
+            <MenuFlyout>
+              <MenuItem Header="Undo typing “Hello”" />
+              <MenuItem Header="Undo paste" />
+              <MenuItem Header="Undo format" />
+            </MenuFlyout>
+          </rice:RiceToolBarSplitButton.Flyout>
+        </rice:RiceToolBarSplitButton>
+        <rice:RiceToolBarButton Icon="{x:Static icons:MaterialIconKind.Redo}" Content="Redo" DisplayStyle="Icon" IsEnabled="False" />
+      </rice:RiceToolBar>
+
+      <rice:RiceToolBar Header="Formatting" Band="0" BandIndex="1">
+        <ComboBox SelectedIndex="0" Width="130">
+          <ComboBoxItem Content="Inter" />
+          <ComboBoxItem Content="Noto Sans" />
+          <ComboBoxItem Content="JetBrains Mono" />
+        </ComboBox>
+        <rice:RiceToolBarButton Icon="{x:Static icons:MaterialIconKind.FormatBold}" Content="Bold" DisplayStyle="Icon" IsCheckable="True" IsChecked="True" />
+        <rice:RiceToolBarButton Icon="{x:Static icons:MaterialIconKind.FormatItalic}" Content="Italic" DisplayStyle="Icon" IsCheckable="True" />
+        <rice:RiceToolBarButton Icon="{x:Static icons:MaterialIconKind.FormatUnderline}" Content="Underline" DisplayStyle="Icon" IsCheckable="True" />
+        <Separator />
+        <rice:RiceToolBarButton Icon="{x:Static icons:MaterialIconKind.FormatAlignLeft}" Content="Align left" DisplayStyle="Icon"
+                                IsCheckable="True" GroupName="Align" IsChecked="True" />
+        <rice:RiceToolBarButton Icon="{x:Static icons:MaterialIconKind.FormatAlignCenter}" Content="Center" DisplayStyle="Icon"
+                                IsCheckable="True" GroupName="Align" />
+        <rice:RiceToolBarButton Icon="{x:Static icons:MaterialIconKind.FormatAlignRight}" Content="Align right" DisplayStyle="Icon"
+                                IsCheckable="True" GroupName="Align" />
+      </rice:RiceToolBar>
+
+      <rice:RiceToolBar Header="Build" Band="1" BandIndex="0">
+        <rice:RiceToolBarButton Icon="{x:Static icons:MaterialIconKind.Play}" Content="Start" />
+        <rice:RiceToolBarButton Icon="{x:Static icons:MaterialIconKind.Hammer}" Content="Build">
+          <rice:RiceToolBarButton.Flyout>
+            <MenuFlyout>
+              <MenuItem Header="Build solution" />
+              <MenuItem Header="Rebuild solution" />
+              <Separator />
+              <MenuItem Header="Clean solution" />
+            </MenuFlyout>
+          </rice:RiceToolBarButton.Flyout>
+        </rice:RiceToolBarButton>
+        <Separator />
+        <TextBlock Text="Configuration:" />
+        <ComboBox SelectedIndex="0" Width="100">
+          <ComboBoxItem Content="Debug" />
+          <ComboBoxItem Content="Release" />
+        </ComboBox>
+        <!-- Always in the "»" menu. -->
+        <rice:RiceToolBarButton Icon="{x:Static icons:MaterialIconKind.CogOutline}" Content="Build settings…"
+                                rice:RiceToolBar.OverflowMode="Always" />
+      </rice:RiceToolBar>
+    </rice:RiceToolBarTray>
+
+    <ScrollViewer>
+      <StackPanel Margin="24" Spacing="16" MaxWidth="760" HorizontalAlignment="Left">
+        <TextBlock FontSize="24" FontWeight="SemiBold" Text="Tool bar" />
+        <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource RiceForegroundMutedBrush}"
+                   Text="RiceToolBar: flat buttons, toggle buttons, drop down and split buttons, separators, combo and text boxes. What does not fit goes to the » menu at the end. RiceToolBarTray above holds the bars: drag a bar by its grip to another place or row, right click to hide one or lock them." />
+        <TextBlock Name="LastAction" Foreground="{DynamicResource RiceAccentBrush}" Text="Click a button." />
+
+        <rice:RiceGroupBox Header="Short of room">
+          <StackPanel Spacing="10">
+            <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource RiceForegroundMutedBrush}"
+                       Text="Drag the slider: the last buttons leave the bar for the » menu, the search box stays (text boxes and combo boxes never leave unless told to)." />
+            <Slider Name="WidthSlider" Minimum="160" Maximum="700" Value="700" />
+            <Border BorderBrush="{DynamicResource RiceBorderBrush}" BorderThickness="1" CornerRadius="6"
+                    HorizontalAlignment="Left" Width="{Binding #WidthSlider.Value}">
+              <rice:RiceToolBar Name="ShrinkBar">
+                <rice:RiceToolBarButton Icon="{x:Static icons:MaterialIconKind.EmailOutline}" Content="New mail" />
+                <rice:RiceToolBarButton Icon="{x:Static icons:MaterialIconKind.Reply}" Content="Reply" />
+                <rice:RiceToolBarButton Icon="{x:Static icons:MaterialIconKind.ReplyAll}" Content="Reply all" />
+                <rice:RiceToolBarButton Icon="{x:Static icons:MaterialIconKind.Share}" Content="Forward" />
+                <Separator />
+                <TextBox Width="140" PlaceholderText="Search mail" />
+                <Separator />
+                <rice:RiceToolBarButton Icon="{x:Static icons:MaterialIconKind.FlagOutline}" Content="Flag" IsCheckable="True" />
+                <rice:RiceToolBarButton Icon="{x:Static icons:MaterialIconKind.Archive}" Content="Archive" />
+                <rice:RiceToolBarButton Icon="{x:Static icons:MaterialIconKind.DeleteOutline}" Content="Delete" />
+              </rice:RiceToolBar>
+            </Border>
+          </StackPanel>
+        </rice:RiceGroupBox>
+
+        <rice:RiceGroupBox Header="Vertical, text only and plain buttons">
+          <StackPanel Orientation="Horizontal" Spacing="24">
+            <Border BorderBrush="{DynamicResource RiceBorderBrush}" BorderThickness="1" CornerRadius="6" Height="190">
+              <rice:RiceToolBar Orientation="Vertical">
+                <rice:RiceToolBarButton Icon="{x:Static icons:MaterialIconKind.CursorDefaultOutline}" Content="Select" DisplayStyle="Icon"
+                                        IsCheckable="True" GroupName="Tool" IsChecked="True" />
+                <rice:RiceToolBarButton Icon="{x:Static icons:MaterialIconKind.Brush}" Content="Brush" DisplayStyle="Icon"
+                                        IsCheckable="True" GroupName="Tool" />
+                <rice:RiceToolBarButton Icon="{x:Static icons:MaterialIconKind.Eraser}" Content="Eraser" DisplayStyle="Icon"
+                                        IsCheckable="True" GroupName="Tool" />
+                <Separator />
+                <rice:RiceToolBarButton Icon="{x:Static icons:MaterialIconKind.ShapeRectanglePlus}" Content="Rectangle" DisplayStyle="Icon" />
+                <rice:RiceToolBarButton Icon="{x:Static icons:MaterialIconKind.ShapeCirclePlus}" Content="Circle" DisplayStyle="Icon" />
+                <rice:RiceToolBarButton Icon="{x:Static icons:MaterialIconKind.FormatText}" Content="Text" DisplayStyle="Icon" />
+                <rice:RiceToolBarButton Icon="{x:Static icons:MaterialIconKind.Eyedropper}" Content="Pick a color" DisplayStyle="Icon" />
+              </rice:RiceToolBar>
+            </Border>
+            <StackPanel Spacing="12">
+              <rice:RiceToolBar>
+                <rice:RiceToolBarButton Content="File" DisplayStyle="Text" />
+                <rice:RiceToolBarButton Content="Edit" DisplayStyle="Text" />
+                <rice:RiceToolBarButton Content="View" DisplayStyle="Text" />
+              </rice:RiceToolBar>
+              <!-- Plain Avalonia buttons take the bar's flat look; the » menu names them by their tool tip. -->
+              <rice:RiceToolBar>
+                <Button ToolTip.Tip="Refresh"><mi:MaterialIcon Kind="Refresh" Width="16" Height="16" /></Button>
+                <ToggleButton ToolTip.Tip="Word wrap" IsChecked="True"><mi:MaterialIcon Kind="WrapDisabled" Width="16" Height="16" /></ToggleButton>
+                <Separator />
+                <Button Content="Plain button" />
+              </rice:RiceToolBar>
+            </StackPanel>
+          </StackPanel>
+        </rice:RiceGroupBox>
+      </StackPanel>
+    </ScrollViewer>
+  </DockPanel>
+</UserControl>

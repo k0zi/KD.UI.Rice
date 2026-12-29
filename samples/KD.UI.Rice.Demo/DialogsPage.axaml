@@ -23,6 +23,19 @@
         </WrapPanel>
       </rice:RiceGroupBox>
 
+      <rice:RiceGroupBox Header="Task dialogs">
+        <StackPanel Spacing="8">
+          <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource RiceForegroundMutedBrush}"
+                     Text="The parts of the Windows TaskDialog: a heading, command links, radio buttons, a &quot;do not ask again&quot; check box, details to open, a progress bar and a footer." />
+          <WrapPanel ItemSpacing="8" LineSpacing="8">
+            <Button Name="CommandLinksButton" Content="Command links" />
+            <Button Name="ChoicesButton" Content="Radio buttons + check box" />
+            <Button Name="DetailsButton" Content="Error with details" />
+            <Button Name="ProgressButton" Content="Progress" />
+          </WrapPanel>
+        </StackPanel>
+      </rice:RiceGroupBox>
+
       <rice:RiceGroupBox Header="Inside the window">
         <StackPanel Spacing="8">
           <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource RiceForegroundMutedBrush}"

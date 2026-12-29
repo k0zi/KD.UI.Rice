@@ -1,0 +1,164 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:mi="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
+                    xmlns:rice="clr-namespace:KD.UI.Rice.Controls">
+  <ControlTheme x:Key="{x:Type rice:RiceListView}" TargetType="rice:RiceListView">
+    <Setter Property="Foreground" Value="{DynamicResource RiceForegroundBrush}" />
+    <Setter Property="Background" Value="{DynamicResource RiceSurfaceBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource RiceBorderBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="6" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="ItemsPanel">
+      <ItemsPanelTemplate>
+        <rice:RiceListViewPanel />
+      </ItemsPanelTemplate>
+    </Setter>
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Name="PART_Root"
+                Background="{TemplateBinding Background}"
+                BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="{TemplateBinding BorderThickness}"
+                CornerRadius="{TemplateBinding CornerRadius}"
+                ClipToBounds="True">
+          <DockPanel>
+            <Border Name="PART_HeaderHost" DockPanel.Dock="Top"
+                    Background="{DynamicResource RiceSurfaceAltBrush}"
+                    BorderBrush="{DynamicResource RiceBorderBrush}" BorderThickness="0,0,0,1">
+              <rice:RiceListViewHeader Name="PART_Header" />
+            </Border>
+            <ScrollViewer Name="PART_ScrollViewer"
+                          HorizontalScrollBarVisibility="{TemplateBinding (ScrollViewer.HorizontalScrollBarVisibility)}"
+                          VerticalScrollBarVisibility="{TemplateBinding (ScrollViewer.VerticalScrollBarVisibility)}">
+              <Panel>
+                <ItemsPresenter Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}"
+                                Margin="{TemplateBinding Padding}" />
+                <rice:RiceListViewGroupLayer Name="PART_GroupLayer" />
+              </Panel>
+            </ScrollViewer>
+          </DockPanel>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:largeicon, ^:smallicon, ^:tile">
+      <Setter Property="Padding" Value="4" />
+    </Style>
+    <Style Selector="^:disabled">
+      <Setter Property="Opacity" Value="0.6" />
+    </Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type rice:RiceListViewItemContainer}" TargetType="rice:RiceListViewItemContainer">
+    <Setter Property="Foreground" Value="{DynamicResource RiceForegroundBrush}" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="4" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Name="PART_Root"
+                Background="{TemplateBinding Background}"
+                BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="{TemplateBinding BorderThickness}"
+                CornerRadius="{TemplateBinding CornerRadius}"
+                Padding="{TemplateBinding Padding}">
+          <rice:RiceListViewCells Name="PART_Cells" />
+        </Border>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:pointerover">
+      <Setter Property="Background" Value="{DynamicResource RiceHoverBrush}" />
+    </Style>
+    <Style Selector="^:selected">
+      <Setter Property="Background" Value="{DynamicResource RiceSelectedRowBrush}" />
+    </Style>
+    <Style Selector="^:focus-visible">
+      <Setter Property="BorderBrush" Value="{DynamicResource RiceAccentBrush}" />
+    </Style>
+    <Style Selector="^:disabled">
+      <Setter Property="Opacity" Value="0.5" />
+    </Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type rice:RiceListViewHeader}" TargetType="rice:RiceListViewHeader" />
+
+  <ControlTheme x:Key="{x:Type rice:RiceListViewColumnHeader}" TargetType="rice:RiceListViewColumnHeader">
+    <Setter Property="Foreground" Value="{DynamicResource RiceForegroundMutedBrush}" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderBrush" Value="{DynamicResource RiceBorderBrush}" />
+    <Setter Property="BorderThickness" Value="0,0,1,0" />
+    <Setter Property="Padding" Value="8,0" />
+    <Setter Property="MinHeight" Value="30" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Background="{TemplateBinding Background}"
+                BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="{TemplateBinding BorderThickness}"
+                Padding="{TemplateBinding Padding}">
+          <DockPanel>
+            <mi:MaterialIcon Name="PART_SortArrow" DockPanel.Dock="Right" Kind="ArrowUp" Width="14" Height="14"
+                             Margin="4,0,0,0" VerticalAlignment="Center" IsVisible="False"
+                             Foreground="{DynamicResource RiceAccentBrush}" />
+            <ContentPresenter Name="PART_ContentPresenter" VerticalAlignment="Center"
+                              Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}">
+              <ContentPresenter.Styles>
+                <Style Selector="TextBlock">
+                  <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+                </Style>
+              </ContentPresenter.Styles>
+            </ContentPresenter>
+          </DockPanel>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:pointerover">
+      <Setter Property="Background" Value="{DynamicResource RiceHoverBrush}" />
+      <Setter Property="Foreground" Value="{DynamicResource RiceForegroundBrush}" />
+    </Style>
+    <Style Selector="^:pressed">
+      <Setter Property="Background" Value="{DynamicResource RiceTrackBrush}" />
+    </Style>
+    <Style Selector="^:ascending /template/ mi|MaterialIcon#PART_SortArrow">
+      <Setter Property="IsVisible" Value="True" />
+    </Style>
+    <Style Selector="^:descending /template/ mi|MaterialIcon#PART_SortArrow">
+      <Setter Property="IsVisible" Value="True" />
+      <Setter Property="Kind" Value="ArrowDown" />
+    </Style>
+    <Style Selector="^:ascending, ^:descending">
+      <Setter Property="Foreground" Value="{DynamicResource RiceForegroundBrush}" />
+    </Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type rice:RiceListViewGroupHeader}" TargetType="rice:RiceListViewGroupHeader">
+    <Setter Property="Foreground" Value="{DynamicResource RiceAccentBrush}" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Padding" Value="6,0" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}" CornerRadius="4">
+          <Grid ColumnDefinitions="Auto,Auto,Auto,*" VerticalAlignment="Center">
+            <mi:MaterialIcon Name="PART_Chevron" Kind="ChevronDown" Width="16" Height="16" Margin="0,0,4,0"
+                             Foreground="{DynamicResource RiceForegroundMutedBrush}" />
+            <TextBlock Grid.Column="1" FontWeight="SemiBold" Text="{TemplateBinding Header}" VerticalAlignment="Center" />
+            <TextBlock Grid.Column="2" Margin="6,0,0,0" Text="{TemplateBinding CountText}" VerticalAlignment="Center"
+                       Foreground="{DynamicResource RiceForegroundMutedBrush}" />
+            <Border Grid.Column="3" Height="1" Margin="10,0,4,0" VerticalAlignment="Center"
+                    Background="{DynamicResource RiceBorderBrush}" />
+          </Grid>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:pointerover">
+      <Setter Property="Background" Value="{DynamicResource RiceHoverBrush}" />
+    </Style>
+    <Style Selector="^:collapsed /template/ mi|MaterialIcon#PART_Chevron">
+      <Setter Property="Kind" Value="ChevronRight" />
+    </Style>
+  </ControlTheme>
+</ResourceDictionary>

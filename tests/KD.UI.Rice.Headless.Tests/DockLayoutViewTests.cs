@@ -542,6 +542,38 @@ public class DockLayoutViewTests
     }
 
     [AvaloniaFact]
+    public void A_side_asked_for_wins_over_the_group_of_its_kind()
+    {
+        RiceDockPane? problems = null;
+        var ide = Open(setUp: layout =>
+        {
+            problems = new RiceDockPane { Name = "problems", Header = "Problems", Dock = DockSide.Bottom, Group = "bottom", StartsClosed = true };
+            layout.Children.Add(problems);
+        });
+        ide.Output.Show();
+        ide.Settle();
+
+        // a closed pane of the bottom group shown at the right: at the right, alone
+        ide.Layout.AddPane(problems!, DockSide.Right);
+        ide.Settle();
+        Assert.True(problems!.IsOpen);
+        Assert.NotSame(ide.GroupOf(ide.Output), ide.GroupOf(problems));
+        Point Middle(RiceDockPane pane)
+        {
+            var group = ide.GroupOf(pane)!;
+            return group.TranslatePoint(new Point(group.Bounds.Width / 2, group.Bounds.Height / 2), ide.Layout)!.Value;
+        }
+        Assert.True(Middle(problems).X > ide.Layout.Bounds.Width * 0.75, Middle(problems).ToString());
+
+        // an open one moved: closed, then shown at another side
+        ide.Layout.ClosePane(ide.Errors);
+        ide.Layout.AddPane(ide.Errors, DockSide.Top);
+        ide.Settle();
+        Assert.True(Middle(ide.Errors).Y < ide.Layout.Bounds.Height * 0.3, Middle(ide.Errors).ToString());
+        Assert.NotSame(ide.GroupOf(ide.Output), ide.GroupOf(ide.Errors));
+    }
+
+    [AvaloniaFact]
     public void A_saved_layout_wins_over_starts_closed_and_one_that_does_not_know_the_pane_leaves_it_closed()
     {
         RiceDockPane? problems = null;

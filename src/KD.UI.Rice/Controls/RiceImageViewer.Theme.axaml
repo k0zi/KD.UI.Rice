@@ -1,0 +1,71 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:mi="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
+                    xmlns:root="clr-namespace:KD.UI.Rice"
+                    xmlns:rice="clr-namespace:KD.UI.Rice.Controls">
+  <ControlTheme x:Key="RiceImageViewerToolButtonTheme" TargetType="Button">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource RiceForegroundBrush}" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Width" Value="30" />
+    <Setter Property="Height" Value="30" />
+    <Setter Property="CornerRadius" Value="6" />
+    <Setter Property="Focusable" Value="False" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Background="{TemplateBinding Background}" CornerRadius="{TemplateBinding CornerRadius}">
+          <ContentPresenter Content="{TemplateBinding Content}" HorizontalAlignment="Center" VerticalAlignment="Center"
+                            Foreground="{TemplateBinding Foreground}" />
+        </Border>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:pointerover">
+      <Setter Property="Background" Value="{DynamicResource RiceHoverBrush}" />
+    </Style>
+    <Style Selector="^:disabled">
+      <Setter Property="Opacity" Value="0.4" />
+    </Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type rice:RiceImageViewer}" TargetType="rice:RiceImageViewer">
+    <Setter Property="Background" Value="{DynamicResource RiceSurfaceAltBrush}" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <!-- the image and the background are drawn by the viewer itself; the template is the frame and the tool bar -->
+        <Panel>
+          <Border BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}"
+                  CornerRadius="{TemplateBinding CornerRadius}" IsHitTestVisible="False" />
+          <Border Name="PART_ToolBar" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,12"
+                  Padding="4" CornerRadius="10" IsVisible="{TemplateBinding ShowToolBar}"
+                  Background="{DynamicResource RiceSurfaceBrush}" BorderBrush="{DynamicResource RiceBorderBrush}" BorderThickness="1"
+                  BoxShadow="0 4 14 0 #26000000">
+            <StackPanel Orientation="Horizontal" Spacing="2">
+              <Button Name="PART_ZoomOut" Theme="{StaticResource RiceImageViewerToolButtonTheme}"
+                      ToolTip.Tip="{x:Static root:RiceStrings.ImageViewerZoomOut}">
+                <mi:MaterialIcon Kind="MagnifyMinusOutline" Width="18" Height="18" />
+              </Button>
+              <TextBlock Name="PART_ZoomText" Text="{TemplateBinding ZoomText}" MinWidth="48" TextAlignment="Center"
+                         VerticalAlignment="Center" FontSize="12" Foreground="{DynamicResource RiceForegroundMutedBrush}" />
+              <Button Name="PART_ZoomIn" Theme="{StaticResource RiceImageViewerToolButtonTheme}"
+                      ToolTip.Tip="{x:Static root:RiceStrings.ImageViewerZoomIn}">
+                <mi:MaterialIcon Kind="MagnifyPlusOutline" Width="18" Height="18" />
+              </Button>
+              <Border Width="1" Margin="4,6" Background="{DynamicResource RiceBorderBrush}" />
+              <Button Name="PART_Fit" Theme="{StaticResource RiceImageViewerToolButtonTheme}"
+                      ToolTip.Tip="{x:Static root:RiceStrings.ImageViewerFit}">
+                <mi:MaterialIcon Kind="FitToScreenOutline" Width="18" Height="18" />
+              </Button>
+              <Button Name="PART_ActualSize" Theme="{StaticResource RiceImageViewerToolButtonTheme}"
+                      ToolTip.Tip="{x:Static root:RiceStrings.ImageViewerActualSize}">
+                <mi:MaterialIcon Kind="Numeric1BoxOutline" Width="18" Height="18" />
+              </Button>
+            </StackPanel>
+          </Border>
+        </Panel>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:empty /template/ Border#PART_ToolBar">
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
+  </ControlTheme>
+</ResourceDictionary>

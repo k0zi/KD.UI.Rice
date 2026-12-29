@@ -25,6 +25,15 @@ texts with resizable halves, hover, Ctrl+click navigation and an editable new si
 PlantUML), dialogs with the system icons (`RiceDialog`), toast notifications (`RiceToast`), a Markdown view with syntax colored code and Mermaid diagrams (`MarkdownView`, `MermaidView`) and 23 chart
 controls (column, bar, line, area, pie, donut, radar, scatter, bubble, heatmap, funnel, treemap, waterfall, gantt, gauge, …).
 
+Legacy desktop controls that Avalonia has no match for: a tool bar whose buttons without room go to a "»" menu, in rows
+of bars dragged by their grips (`RiceToolBar`, `RiceToolBarTray`), a list view with details, large and small icons, a
+list and tiles, sortable and resizable columns, groups and check boxes (`RiceListView`), a checked list box with
+"Select all" and a filter (`RiceCheckedListBox`), a tree with three state check boxes (`RiceCheckTreeView`), a split
+container with a fixed panel and a collapse button (`RiceSplitContainer`), a date and time picker that edits field by
+field (`RiceDateTimePicker`), child windows in a window (`RiceMdiHost`), an up-down over a list of texts
+(`RiceDomainUpDown`), a binding navigator (`RiceDataNavigator`), a picture box that zooms and pans (`RiceImageViewer`)
+and task dialogs with command links, radio buttons, details and progress (`RiceDialog`).
+
 Targets .NET 10 and .NET 11, and works in trimmed and [native AOT](docs/getting-started.md#trimming-and-native-aot) apps.
 
 ## Screenshots
@@ -104,6 +113,26 @@ The side menu (`RiceSideMenu`) and the title bar of `RiceWindow` are on every sc
   <tr>
     <td width="50%" valign="top"><b><a href="docs/rice-org-chart.md">Organization chart</a></b><br /><code>RiceOrgChart</code><br /><a href="https://raw.githubusercontent.com/k0zi/KD.UI.Rice/main/docs/images/org-chart.png"><img src="https://raw.githubusercontent.com/k0zi/KD.UI.Rice/main/docs/images/org-chart.png" alt="Organization chart" width="400" /></a></td>
     <td width="50%" valign="top"><b><a href="docs/rice-pivot-grid.md">Pivot grid</a></b><br /><code>RicePivotGrid</code><br /><a href="https://raw.githubusercontent.com/k0zi/KD.UI.Rice/main/docs/images/pivot-grid.png"><img src="https://raw.githubusercontent.com/k0zi/KD.UI.Rice/main/docs/images/pivot-grid.png" alt="Pivot grid" width="400" /></a></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><b><a href="docs/rice-tool-bar.md">Tool bar</a></b><br /><code>RiceToolBar</code>, <code>RiceToolBarTray</code><br /><a href="https://raw.githubusercontent.com/k0zi/KD.UI.Rice/main/docs/images/tool-bar.png"><img src="https://raw.githubusercontent.com/k0zi/KD.UI.Rice/main/docs/images/tool-bar.png" alt="Tool bar" width="400" /></a></td>
+    <td width="50%" valign="top"><b><a href="docs/rice-list-view.md">List view</a></b><br /><code>RiceListView</code><br /><a href="https://raw.githubusercontent.com/k0zi/KD.UI.Rice/main/docs/images/list-view.png"><img src="https://raw.githubusercontent.com/k0zi/KD.UI.Rice/main/docs/images/list-view.png" alt="List view" width="400" /></a></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><b><a href="docs/rice-list-view.md">List view tiles</a></b><br /><code>RiceListView</code>, <code>View="Tile"</code><br /><a href="https://raw.githubusercontent.com/k0zi/KD.UI.Rice/main/docs/images/list-view-tiles.png"><img src="https://raw.githubusercontent.com/k0zi/KD.UI.Rice/main/docs/images/list-view-tiles.png" alt="List view tiles" width="400" /></a></td>
+    <td width="50%" valign="top"><b><a href="docs/rice-checked-list-box.md">Check lists</a></b><br /><code>RiceCheckedListBox</code>, <code>RiceCheckTreeView</code><br /><a href="https://raw.githubusercontent.com/k0zi/KD.UI.Rice/main/docs/images/check-lists.png"><img src="https://raw.githubusercontent.com/k0zi/KD.UI.Rice/main/docs/images/check-lists.png" alt="Check lists" width="400" /></a></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><b><a href="docs/rice-split-container.md">Split container</a></b><br /><code>RiceSplitContainer</code><br /><a href="https://raw.githubusercontent.com/k0zi/KD.UI.Rice/main/docs/images/split-container.png"><img src="https://raw.githubusercontent.com/k0zi/KD.UI.Rice/main/docs/images/split-container.png" alt="Split container" width="400" /></a></td>
+    <td width="50%" valign="top"><b><a href="docs/rice-date-time-picker.md">Date and time picker</a></b><br /><code>RiceDateTimePicker</code><br /><a href="https://raw.githubusercontent.com/k0zi/KD.UI.Rice/main/docs/images/date-time-picker.png"><img src="https://raw.githubusercontent.com/k0zi/KD.UI.Rice/main/docs/images/date-time-picker.png" alt="Date and time picker" width="400" /></a></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><b><a href="docs/rice-mdi-host.md">MDI host</a></b><br /><code>RiceMdiHost</code>, <code>RiceMdiWindow</code><br /><a href="https://raw.githubusercontent.com/k0zi/KD.UI.Rice/main/docs/images/mdi-host.png"><img src="https://raw.githubusercontent.com/k0zi/KD.UI.Rice/main/docs/images/mdi-host.png" alt="MDI host" width="400" /></a></td>
+    <td width="50%" valign="top"><b><a href="docs/rice-data-navigator.md">Data navigator</a></b><br /><code>RiceDataNavigator</code>, <code>RiceDomainUpDown</code><br /><a href="https://raw.githubusercontent.com/k0zi/KD.UI.Rice/main/docs/images/data-navigator.png"><img src="https://raw.githubusercontent.com/k0zi/KD.UI.Rice/main/docs/images/data-navigator.png" alt="Data navigator" width="400" /></a></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><b><a href="docs/rice-image-viewer.md">Image viewer</a></b><br /><code>RiceImageViewer</code><br /><a href="https://raw.githubusercontent.com/k0zi/KD.UI.Rice/main/docs/images/image-viewer.png"><img src="https://raw.githubusercontent.com/k0zi/KD.UI.Rice/main/docs/images/image-viewer.png" alt="Image viewer" width="400" /></a></td>
+    <td width="50%" valign="top"><b><a href="docs/rice-dialog.md#task-dialogs">Task dialog</a></b><br /><code>RiceDialog</code>, <code>DialogCommandLink</code><br /><a href="https://raw.githubusercontent.com/k0zi/KD.UI.Rice/main/docs/images/task-dialog.png"><img src="https://raw.githubusercontent.com/k0zi/KD.UI.Rice/main/docs/images/task-dialog.png" alt="Task dialog" width="400" /></a></td>
   </tr>
 </table>
 
@@ -240,7 +269,7 @@ AppBuilder.Configure<App>()
 </rice:RiceGroupBox>
 ```
 
-- Like the WinForms GroupBox: the title (`Header` + optional `Icon`) sits on the top line and cuts it.
+- The title (`Header` + optional `Icon`) sits on the top line and cuts it.
   The line is drawn with a gap, so it works on any background (no need to paint the title background).
 - `Icon` takes the same kinds as the side menu (`IImage`, `MaterialIconKind`, string, control). Without `Header`
   and `Icon` the frame is closed.
@@ -365,6 +394,8 @@ var result = await RiceDialog.ShowAsync<RenameView>(viewModel,
   Material icons), `DialogIcon.None` hides it.
 - Standard button sets (`DialogButtons.YesNoCancel`, …) or custom `DialogButton`s with caption, `ICommand` and result.
 - Custom view + view model; `IDialogContent` lets the view model close the dialog. See the [dialog docs](docs/rice-dialog.md).
+- Task dialog parts: a heading, command links, radio buttons, a "do not ask again" check box, details to open, a
+  progress bar that the app drives (`DialogProgress`) and a footer.
 
 ### Toasts
 

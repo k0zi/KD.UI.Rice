@@ -1,0 +1,21 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:rice="clr-namespace:KD.UI.Rice.Controls">
+  <!-- The fields of a RiceDateTimePicker are made in code, so its control theme cannot reach them. -->
+  <Style Selector="Border.rice-dtp-segment">
+    <Setter Property="Padding" Value="0,1" />
+    <Setter Property="CornerRadius" Value="3" />
+  </Style>
+  <!-- room for the highlight, without moving the text -->
+  <Style Selector="Border.rice-dtp-segment.editable">
+    <Setter Property="Padding" Value="1,1" />
+    <Setter Property="Margin" Value="-1,0" />
+  </Style>
+  <Style Selector="rice|RiceDateTimePicker:focus-within Border.rice-dtp-segment.active">
+    <Setter Property="Background" Value="{DynamicResource RiceAccentBrush}" />
+    <Setter Property="TextElement.Foreground" Value="{DynamicResource RiceAccentForegroundBrush}" />
+  </Style>
+  <Style Selector="rice|RiceDateTimePicker:empty Border.rice-dtp-segment">
+    <Setter Property="TextElement.Foreground" Value="{DynamicResource RiceForegroundMutedBrush}" />
+  </Style>
+</Styles>

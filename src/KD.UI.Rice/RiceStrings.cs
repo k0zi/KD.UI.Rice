@@ -99,6 +99,78 @@ public static class RiceStrings
     public static string DockOptions { get; set; } = "Window position";
     /// <summary>Tooltip of the "…" button of a status bar that lists the items without room.</summary>
     public static string StatusBarMore { get; set; } = "More";
+    /// <summary>Tooltip of the "»" button of a tool bar, which lists the items without room.</summary>
+    public static string ToolBarMore { get; set; } = "More buttons";
+    /// <summary>Tooltip of the grip of a tool bar in a tool bar tray.</summary>
+    public static string ToolBarMove { get; set; } = "Drag to move the tool bar";
+    /// <summary>The right click menu of a tool bar tray: the bars cannot be moved.</summary>
+    public static string ToolBarLock { get; set; } = "Lock the tool bars";
+    /// <summary>The group of a list view's items that have none.</summary>
+    public static string ListViewOtherGroup { get; set; } = "Other";
+    /// <summary>The "Select all" check box of a checked list box.</summary>
+    public static string CheckedListSelectAll { get; set; } = "Select all";
+    /// <summary>The "Select all" check box with the counts; {0} is <see cref="CheckedListSelectAll"/>, {1} the checked, {2} the shown items.</summary>
+    public static string CheckedListSelectAllCount { get; set; } = "{0} ({1} of {2})";
+    /// <summary>Placeholder of the filter box of a checked list box.</summary>
+    public static string CheckedListFilter { get; set; } = "Filter";
+    /// <summary>Shown when the filter hides every item.</summary>
+    public static string CheckedListNoMatches { get; set; } = "No matching items";
+    /// <summary>Tooltip of a split container's button that collapses a panel.</summary>
+    public static string SplitCollapse { get; set; } = "Collapse";
+    /// <summary>Tooltip of a split container's button that brings a collapsed panel back.</summary>
+    public static string SplitExpand { get; set; } = "Expand";
+    /// <summary>The button of a date picker's drop-down that picks today.</summary>
+    public static string DateTimePickerToday { get; set; } = "Today";
+    /// <summary>The button of a time picker's drop-down that picks the current time.</summary>
+    public static string DateTimePickerNow { get; set; } = "Now";
+    /// <summary>Tooltip of a date and time picker's drop-down button.</summary>
+    public static string DateTimePickerOpen { get; set; } = "Open the calendar";
+    /// <summary>"Window" menu item of an MDI host that cascades the windows.</summary>
+    public static string MdiCascade { get; set; } = "_Cascade";
+    /// <summary>"Window" menu item of an MDI host that puts the windows one above the other.</summary>
+    public static string MdiTileHorizontally { get; set; } = "Tile _horizontally";
+    /// <summary>"Window" menu item of an MDI host that puts the windows side by side.</summary>
+    public static string MdiTileVertically { get; set; } = "Tile _vertically";
+    /// <summary>"Window" menu item of an MDI host that lines up the minimized windows.</summary>
+    public static string MdiArrangeIcons { get; set; } = "_Arrange icons";
+    /// <summary>"Window" menu item of an MDI host that closes every window.</summary>
+    public static string MdiCloseAll { get; set; } = "Close a_ll";
+    /// <summary>Tooltip of an MDI window's minimize button.</summary>
+    public static string MdiMinimize { get; set; } = "Minimize";
+    /// <summary>Tooltip of an MDI window's maximize button.</summary>
+    public static string MdiMaximize { get; set; } = "Maximize";
+    /// <summary>Tooltip of an MDI window's restore button.</summary>
+    public static string MdiRestore { get; set; } = "Restore";
+    /// <summary>Tooltip of an MDI window's close button.</summary>
+    public static string MdiClose { get; set; } = "Close";
+    /// <summary>Tooltip of a data navigator's button that goes to the first item.</summary>
+    public static string DataNavigatorFirst { get; set; } = "Move first";
+    /// <summary>Tooltip of a data navigator's button that goes to the previous item.</summary>
+    public static string DataNavigatorPrevious { get; set; } = "Move previous";
+    /// <summary>Tooltip of a data navigator's button that goes to the next item.</summary>
+    public static string DataNavigatorNext { get; set; } = "Move next";
+    /// <summary>Tooltip of a data navigator's button that goes to the last item.</summary>
+    public static string DataNavigatorLast { get; set; } = "Move last";
+    /// <summary>Tooltip of a data navigator's position box.</summary>
+    public static string DataNavigatorPosition { get; set; } = "Current position";
+    /// <summary>The count after a data navigator's position box; {0} is the number of items.</summary>
+    public static string DataNavigatorCount { get; set; } = "of {0}";
+    /// <summary>Tooltip of a data navigator's button that adds a new item.</summary>
+    public static string DataNavigatorAddNew { get; set; } = "Add new";
+    /// <summary>Tooltip of a data navigator's button that deletes the current item.</summary>
+    public static string DataNavigatorDelete { get; set; } = "Delete";
+    /// <summary>Tooltip of an image viewer's zoom in button.</summary>
+    public static string ImageViewerZoomIn { get; set; } = "Zoom in";
+    /// <summary>Tooltip of an image viewer's zoom out button.</summary>
+    public static string ImageViewerZoomOut { get; set; } = "Zoom out";
+    /// <summary>Tooltip of an image viewer's button that fits the image into the viewer.</summary>
+    public static string ImageViewerFit { get; set; } = "Fit to window";
+    /// <summary>Tooltip of an image viewer's button that shows the image at its own size.</summary>
+    public static string ImageViewerActualSize { get; set; } = "Actual size";
+    /// <summary>The button of a dialog that shows its details.</summary>
+    public static string DialogShowDetails { get; set; } = "Show details";
+    /// <summary>The button of a dialog that hides its details.</summary>
+    public static string DialogHideDetails { get; set; } = "Hide details";
     public static string DockFloat { get; set; } = "Float";
     public static string DockDock { get; set; } = "Dock";
     public static string DockAsDocument { get; set; } = "Dock as tabbed document";

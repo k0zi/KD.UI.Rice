@@ -57,11 +57,28 @@ internal static class Program
         ("OrgChartItem", "org-chart"),
         ("PivotGridItem", "pivot-grid"),
         ("DiffItem", "diff"),
+        ("ToolBarItem", "tool-bar"),
+        ("ListViewItem", "list-view"),
+        ("CheckListsItem", "check-lists"),
+        ("SplitContainerItem", "split-container"),
+        ("DateTimePickerItem", "date-time-picker"),
+        ("MdiItem", "mdi-host"),
+        ("DataNavigatorItem", "data-navigator"),
+        ("ImageViewerItem", "image-viewer"),
     ];
 
     // Pages after a few steps: file name, side menu item and the steps.
     private static readonly (string File, string Item, Action<MainWindow> Steps)[] Scenes =
     [
+        ("list-view-icons", "ListViewItem", window => Find<RiceListView>(window).View = RiceListViewMode.LargeIcon),
+        ("list-view-tiles", "ListViewItem", window =>
+        {
+            var list = Find<RiceListView>(window);
+            list.View = RiceListViewMode.Tile;
+            list.ShowCheckBoxes = true;
+            list.SetItemChecked(list.Items[1]!, true);
+            list.SelectedIndex = 2;
+        }),
         ("dialog-overlay", "DialogsItem", window => _ = RiceDialog.ShowAsync(new DialogOptions
         {
             Title = "Delete files",
@@ -69,6 +86,21 @@ internal static class Program
             Icon = DialogIcon.Question,
             Presentation = DialogPresentation.Overlay,
             Buttons = DialogButtons.YesNoCancel.ToButtons(),
+        }, window)),
+        ("task-dialog", "DialogsItem", window => _ = RiceDialog.ShowAsync(new DialogOptions
+        {
+            Icon = DialogIcon.Warning,
+            Heading = "Save the changes to Report.docx?",
+            Message = "Your changes are lost if you close the file without saving.",
+            CommandLinks =
+            [
+                new DialogCommandLink("Save", "The file is updated with your changes.", "save"),
+                new DialogCommandLink("Don't save", "Your changes are thrown away.", "discard"),
+                new DialogCommandLink("Save as a copy", "Report.docx stays as it was; the changes go to a new file.", "copy"),
+            ],
+            VerificationText = "Always save on close",
+            Buttons = [DialogButton.For(DialogResult.Cancel)],
+            Presentation = DialogPresentation.Overlay,
         }, window)),
         ("scheduler-year", "SchedulerItem", window =>
         {

@@ -49,6 +49,17 @@
         <rice:RiceSideMenuItem Name="PivotGridItem" Icon="{x:Static icons:MaterialIconKind.TablePivot}" Header="Pivot grid" />
         <rice:RiceSideMenuItem Name="DiffItem" Icon="{x:Static icons:MaterialIconKind.FileCompare}" Header="Diff" />
       </rice:RiceSideMenuItem>
+      <!-- Legacy desktop controls that Avalonia has no match for. -->
+      <rice:RiceSideMenuItem Icon="{x:Static icons:MaterialIconKind.WindowRestore}" Header="Legacy controls" IsExpanded="True">
+        <rice:RiceSideMenuItem Name="ToolBarItem" Icon="{x:Static icons:MaterialIconKind.Tools}" Header="Tool bar" />
+        <rice:RiceSideMenuItem Name="ListViewItem" Icon="{x:Static icons:MaterialIconKind.FormatListBulletedSquare}" Header="List view" />
+        <rice:RiceSideMenuItem Name="CheckListsItem" Icon="{x:Static icons:MaterialIconKind.FormatListChecks}" Header="Check lists" />
+        <rice:RiceSideMenuItem Name="SplitContainerItem" Icon="{x:Static icons:MaterialIconKind.ViewSplitVertical}" Header="Split container" />
+        <rice:RiceSideMenuItem Name="DateTimePickerItem" Icon="{x:Static icons:MaterialIconKind.CalendarClock}" Header="Date and time picker" />
+        <rice:RiceSideMenuItem Name="MdiItem" Icon="{x:Static icons:MaterialIconKind.DockWindow}" Header="MDI host" />
+        <rice:RiceSideMenuItem Name="DataNavigatorItem" Icon="{x:Static icons:MaterialIconKind.ArrowLeftRightBoldOutline}" Header="Data navigator" />
+        <rice:RiceSideMenuItem Name="ImageViewerItem" Icon="{x:Static icons:MaterialIconKind.ImageSearchOutline}" Header="Image viewer" />
+      </rice:RiceSideMenuItem>
       <rice:RiceSideMenu.Footer>
         <StackPanel>
           <rice:RiceSideMenuItem Icon="{x:Static icons:MaterialIconKind.Cog}" Header="Settings"

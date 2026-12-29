@@ -5,7 +5,7 @@ using Avalonia.Controls.Primitives;
 namespace KD.UI.Rice.Controls;
 
 /// <summary>
-/// Frame around related controls with a title on the top line, like the WinForms GroupBox.
+/// Frame around related controls with a title on the top line.
 /// The title is <c>Header</c> plus an optional <see cref="Icon"/>
 /// (an <c>IImage</c>, a <c>MaterialIconKind</c>, a string such as an emoji, or any control).
 /// </summary>

@@ -1,0 +1,38 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:rice="clr-namespace:KD.UI.Rice.Controls;assembly=KD.UI.Rice"
+             x:Class="KD.UI.Rice.Demo.DateTimePickerPage">
+  <ScrollViewer>
+    <StackPanel Margin="24" Spacing="16" MaxWidth="820" HorizontalAlignment="Left">
+      <TextBlock FontSize="24" FontWeight="SemiBold" Text="Date and time picker" />
+      <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource RiceForegroundMutedBrush}"
+                 Text="RiceDateTimePicker: the date and the time in one box. Click a field or move with Left / Right, step it with Up / Down or the mouse wheel, or type its digits. F4, Alt+Down or the button opens the calendar." />
+      <rice:RiceGroupBox Header="Formats">
+        <Grid ColumnDefinitions="160,Auto" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto" RowSpacing="10">
+          <TextBlock Text="Short (default)" VerticalAlignment="Center" />
+          <rice:RiceDateTimePicker Name="ShortPicker" Grid.Column="1" />
+          <TextBlock Grid.Row="1" Text="Long" VerticalAlignment="Center" />
+          <rice:RiceDateTimePicker Name="LongPicker" Grid.Row="1" Grid.Column="1" Format="Long" />
+          <TextBlock Grid.Row="2" Text="Date and time" VerticalAlignment="Center" />
+          <rice:RiceDateTimePicker Name="DateTimePicker" Grid.Row="2" Grid.Column="1" Format="DateTime" />
+          <TextBlock Grid.Row="3" Text="Time, up / down" VerticalAlignment="Center" />
+          <rice:RiceDateTimePicker Name="TimePicker" Grid.Row="3" Grid.Column="1" Format="Time" ShowUpDown="True" />
+          <TextBlock Grid.Row="4" Text="Custom (ISO)" VerticalAlignment="Center" />
+          <rice:RiceDateTimePicker Name="CustomPicker" Grid.Row="4" Grid.Column="1" Format="Custom" CustomFormat="yyyy-MM-dd HH:mm:ss" />
+          <TextBlock Grid.Row="5" Text="Custom (month)" VerticalAlignment="Center" />
+          <rice:RiceDateTimePicker Name="MonthPicker" Grid.Row="5" Grid.Column="1" Format="Custom" CustomFormat="MMMM yyyy" />
+        </Grid>
+      </rice:RiceGroupBox>
+      <rice:RiceGroupBox Header="Optional values and limits">
+        <Grid ColumnDefinitions="160,Auto,16,*" RowDefinitions="Auto,Auto" RowSpacing="10">
+          <TextBlock Text="Due date" VerticalAlignment="Center" />
+          <rice:RiceDateTimePicker Name="DuePicker" Grid.Column="1" ShowCheckBox="True" Format="Long" />
+          <TextBlock Name="DueText" Grid.Column="3" VerticalAlignment="Center" Foreground="{DynamicResource RiceForegroundMutedBrush}" />
+          <TextBlock Grid.Row="1" Text="Next 30 days" VerticalAlignment="Center" />
+          <rice:RiceDateTimePicker Name="LimitedPicker" Grid.Row="1" Grid.Column="1" PlaceholderText="Pick a day" />
+          <TextBlock Name="LimitedText" Grid.Row="1" Grid.Column="3" VerticalAlignment="Center" Foreground="{DynamicResource RiceForegroundMutedBrush}" />
+        </Grid>
+      </rice:RiceGroupBox>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

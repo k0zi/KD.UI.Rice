@@ -1,0 +1,45 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:rice="clr-namespace:KD.UI.Rice.Controls;assembly=KD.UI.Rice"
+             x:Class="KD.UI.Rice.Demo.SplitContainerPage">
+  <DockPanel Margin="24">
+    <StackPanel DockPanel.Dock="Top" Spacing="12" Margin="0,0,0,16">
+      <TextBlock FontSize="24" FontWeight="SemiBold" Text="Split container" />
+      <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource RiceForegroundMutedBrush}"
+                 Text="RiceSplitContainer: two panels and a splitter. Drag the splitter, or focus it with Tab and use the arrow keys. The folders keep their width when the window is resized (FixedPanel), the preview can be collapsed with the button on its splitter or a double click." />
+      <WrapPanel ItemSpacing="16">
+        <CheckBox Name="PreviewHidden" Content="Hide the preview" />
+        <CheckBox Name="Locked" Content="Lock the splitters" />
+        <TextBlock Name="Sizes" VerticalAlignment="Center" Foreground="{DynamicResource RiceForegroundMutedBrush}" />
+      </WrapPanel>
+    </StackPanel>
+    <Border BorderBrush="{DynamicResource RiceBorderBrush}" BorderThickness="1" CornerRadius="6" ClipToBounds="True"
+            Background="{DynamicResource RiceSurfaceBrush}">
+      <rice:RiceSplitContainer Name="Outer" FixedPanel="Panel1" SplitterDistance="220" Panel1MinSize="140" Panel2MinSize="240">
+        <rice:RiceSplitContainer.Panel1>
+          <DockPanel Background="{DynamicResource RiceSurfaceAltBrush}">
+            <TextBlock DockPanel.Dock="Top" Margin="12,10" FontWeight="SemiBold" Text="Folders" />
+            <TreeView Name="Folders" />
+          </DockPanel>
+        </rice:RiceSplitContainer.Panel1>
+        <rice:RiceSplitContainer.Panel2>
+          <rice:RiceSplitContainer Name="Inner" Orientation="Vertical" SplitterRatio="0.6" CollapsiblePanel="Panel2"
+                                   Panel1MinSize="80" Panel2MinSize="60">
+            <rice:RiceSplitContainer.Panel1>
+              <DockPanel>
+                <TextBlock DockPanel.Dock="Top" Margin="12,10" FontWeight="SemiBold" Text="Files" />
+                <ListBox Name="Files" />
+              </DockPanel>
+            </rice:RiceSplitContainer.Panel1>
+            <rice:RiceSplitContainer.Panel2>
+              <DockPanel Background="{DynamicResource RiceSurfaceAltBrush}">
+                <TextBlock DockPanel.Dock="Top" Margin="12,10" FontWeight="SemiBold" Text="Preview" />
+                <TextBlock Name="Preview" Margin="12,0,12,12" TextWrapping="Wrap" Foreground="{DynamicResource RiceForegroundMutedBrush}" />
+              </DockPanel>
+            </rice:RiceSplitContainer.Panel2>
+          </rice:RiceSplitContainer>
+        </rice:RiceSplitContainer.Panel2>
+      </rice:RiceSplitContainer>
+    </Border>
+  </DockPanel>
+</UserControl>

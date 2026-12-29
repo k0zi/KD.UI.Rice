@@ -176,7 +176,8 @@ public sealed class ThemeManager : INotifyPropertyChanged
 
         _selectedFontName = name;
         InvalidateFont();
-        Apply();
+        foreach (var (_, attachment) in _attachments)
+            ApplyFont(attachment); // the brushes stay
         Save(_settings with { FontFamily = name });
         OnPropertyChanged(nameof(SelectedFontName));
         OnPropertyChanged(nameof(CurrentFontFamily));
@@ -329,18 +330,39 @@ public sealed class ThemeManager : INotifyPropertyChanged
             ApplyTo(attachment);
     }
 
+    // Every write to a resource dictionary in use tells the whole window tree that the resources changed, and every
+    // dynamic resource looks its value up again: a theme of some hundred brushes, written one by one, took seconds in
+    // a big window. So each variant's brushes are filled into a new dictionary that nothing uses yet, which tells no
+    // one, and it replaces the old one in one step; the rest is written only when it changes. (Fluent's palette
+    // colors tell no one either, only the accent does.)
     private void ApplyTo(Attachment attachment)
     {
-        attachment.Brushes["RiceWindowCornerRadius"] = Options.WindowCornerRadius;
-        if (ResolvedFont is { } font)
-            attachment.Brushes[FontResourceKey] = font;
-        else
-            attachment.Brushes.Remove(FontResourceKey);
         var theme = ActiveTheme;
-        ApplyBrushes((ResourceDictionary)attachment.Brushes.ThemeDictionaries[ThemeVariant.Light], theme.Light);
-        ApplyBrushes((ResourceDictionary)attachment.Brushes.ThemeDictionaries[ThemeVariant.Dark], theme.Dark);
         ApplyFluentPalette(attachment.LightPalette, theme.Light, isDark: false);
         ApplyFluentPalette(attachment.DarkPalette, theme.Dark, isDark: true);
+        if (!attachment.Brushes.TryGetValue("RiceWindowCornerRadius", out var radius) || !Equals(radius, Options.WindowCornerRadius))
+            attachment.Brushes["RiceWindowCornerRadius"] = Options.WindowCornerRadius;
+        ApplyFont(attachment);
+        var light = new ResourceDictionary();
+        ApplyBrushes(light, theme.Light);
+        var dark = new ResourceDictionary();
+        ApplyBrushes(dark, theme.Dark);
+        attachment.Brushes.ThemeDictionaries[ThemeVariant.Light] = light;
+        attachment.Brushes.ThemeDictionaries[ThemeVariant.Dark] = dark;
+    }
+
+    private void ApplyFont(Attachment attachment)
+    {
+        var brushes = attachment.Brushes;
+        if (ResolvedFont is { } font)
+        {
+            if (!brushes.TryGetValue(FontResourceKey, out var current) || !Equals(current, font))
+                brushes[FontResourceKey] = font;
+        }
+        else if (brushes.ContainsKey(FontResourceKey))
+        {
+            brushes.Remove(FontResourceKey);
+        }
     }
 
     /// <summary>The theme resources hooked into one <see cref="RiceStyles"/> instance.</summary>

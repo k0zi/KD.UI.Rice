@@ -25,6 +25,67 @@ public partial class DialogsPage : UserControl
                     DialogIcon.Information, buttons, owner: Owner));
         }
 
+        CommandLinksButton.Click += async (_, _) => ShowResult(await RiceDialog.ShowAsync(new DialogOptions
+        {
+            Icon = DialogIcon.Warning,
+            Heading = "Save the changes to Report.docx?",
+            Message = "Your changes are lost if you close the file without saving.",
+            CommandLinks =
+            [
+                new DialogCommandLink("Save", "The file is updated with your changes.", "save"),
+                new DialogCommandLink("Don't save", "Your changes are thrown away.", "discard"),
+                new DialogCommandLink("Save as a copy", "Report.docx stays as it was; the changes go to a new file.", "copy"),
+            ],
+            Buttons = [DialogButton.For(DialogResult.Cancel)],
+        }, Owner));
+        ChoicesButton.Click += async (_, _) =>
+        {
+            var options = new DialogOptions
+            {
+                Icon = DialogIcon.Question,
+                Heading = "Both copies of Budget.xlsx changed",
+                Message = "Which one do you keep?",
+                RadioButtons = ["My copy (changed today at 10:24)", "The server's copy (changed today at 11:02)", "Both, mine renamed"],
+                SelectedRadioIndex = 0,
+                VerificationText = "Do the same for the other conflicts",
+                Buttons = DialogButtons.OkCancel.ToButtons(),
+            };
+            var result = await RiceDialog.ShowAsync(options, Owner);
+            ShowResult(result is DialogResult.Ok
+                ? $"choice {options.SelectedRadioIndex + 1}{(options.IsVerificationChecked ? ", for all" : "")}"
+                : result);
+        };
+        DetailsButton.Click += async (_, _) => ShowResult(await RiceDialog.ShowAsync(new DialogOptions
+        {
+            Icon = DialogIcon.Error,
+            Heading = "The file could not be saved",
+            Message = "There is not enough free space on the disk.",
+            Details = "System.IO.IOException: There is not enough space on the disk.\n   at System.IO.FileStream.Write(Byte[] buffer)\n   at KD.Demo.Saver.SaveAsync(String path)",
+            Footer = "Free some space, then save again.",
+            Buttons = [DialogButton.For(DialogResult.Retry), DialogButton.For(DialogResult.Cancel)],
+        }, Owner));
+        ProgressButton.Click += async (_, _) =>
+        {
+            var progress = new DialogProgress { Text = "Preparing…", IsIndeterminate = true };
+            var cancelled = false;
+            var dialog = RiceDialog.ShowAsync(new DialogOptions
+            {
+                Heading = "Copying 24 files",
+                Progress = progress,
+                Buttons = [new DialogButton(RiceStrings.Cancel, DialogResult.Cancel) { IsCancel = true, Command = new RelayCommand(() => cancelled = true) }],
+            }, Owner);
+            await Task.Delay(600);
+            progress.IsIndeterminate = false;
+            for (var i = 1; i <= 24 && !cancelled; i++)
+            {
+                progress.Value = i / 24.0;
+                progress.Text = $"Copying {i} of 24 files…";
+                await Task.Delay(120);
+            }
+            if (!cancelled)
+                progress.Complete("copied");
+            ShowResult(await dialog);
+        };
         CustomButtonsButton.Click += async (_, _) => await ShowCustomButtons();
         CustomViewButton.Click += async (_, _) => await ShowCustomView();
         OverlayButton.Click += async (_, _) => ShowResult(await ShowOverlay());

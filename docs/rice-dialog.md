@@ -119,6 +119,57 @@ public sealed class RenameViewModel : IDialogContent
 }
 ```
 
+## Task dialogs
+
+The parts of the Windows `TaskDialog` are options of the same dialog;
+any of them can be combined, with or without icon, message, content and buttons.
+
+![Task dialog](images/task-dialog.png)
+
+```csharp
+var result = await RiceDialog.ShowAsync(new DialogOptions
+{
+    Icon = DialogIcon.Warning,
+    Heading = "Save the changes to Report.docx?",          // the main line, larger
+    Message = "Your changes are lost if you close the file without saving.",
+    CommandLinks =
+    [
+        new DialogCommandLink("Save", "The file is updated with your changes.", "save"),
+        new DialogCommandLink("Don't save", "Your changes are thrown away.", "discard"),
+    ],
+    Buttons = [DialogButton.For(DialogResult.Cancel)],
+});
+```
+
+- `Heading`: the main line above the message ("main instruction").
+- `CommandLinks`: large buttons with a title and an explanation, one below the other (`DialogCommandLink`: `Text`,
+  `Description`, `Icon` (an arrow by default), `Result`, `Command`, `CommandParameter`, `ClosesDialog`). The first link
+  has the focus, so Enter picks it. A dialog with only links can have `Buttons = []`: then it has no button row.
+- `RadioButtons` with `SelectedRadioIndex`, and `VerificationText` with `IsVerificationChecked` (a check box next to
+  the buttons, e.g. "Do not ask again"): set them before the dialog and read them from the same `DialogOptions` after
+  it.
+- `Details` (with `IsDetailsExpanded`): more text behind "Show details", selectable, in a fixed width font (e.g. an
+  exception).
+- `Progress`: a `DialogProgress` shows a progress bar. Change its `Value` (0–1), `IsIndeterminate` and `Text` while the
+  dialog is open – from any thread –, and `Complete(result)` closes the dialog:
+
+```csharp
+var progress = new DialogProgress { IsIndeterminate = true, Text = "Preparing…" };
+var dialog = RiceDialog.ShowAsync(new DialogOptions { Heading = "Copying files", Progress = progress,
+    Buttons = [DialogButton.For(DialogResult.Cancel)] });
+for (var i = 1; i <= files.Count; i++)
+{
+    await CopyAsync(files[i - 1]);
+    (progress.IsIndeterminate, progress.Value, progress.Text) = (false, i / (double)files.Count, $"Copying {i} of {files.Count}");
+}
+progress.Complete("copied");
+var result = await dialog;   // "copied", or DialogResult.Cancel
+```
+
+- `Footer`: a small line at the bottom, below the buttons.
+
+Texts: `RiceStrings.DialogShowDetails`, `DialogHideDetails`.
+
 ## RiceWindow without title bar
 
 The dialog uses the new `RiceWindow.ShowTitleBar` property. Set it to `False` on any `RiceWindow` to hide the whole

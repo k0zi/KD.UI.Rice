@@ -29,6 +29,15 @@
         <ResourceInclude Source="avares://KD.UI.Rice/Controls/RiceEmptyState.Theme.axaml" />
         <ResourceInclude Source="avares://KD.UI.Rice/Controls/RiceBreadcrumb.Theme.axaml" />
         <ResourceInclude Source="avares://KD.UI.Rice/Controls/RiceStatusBar.Theme.axaml" />
+        <ResourceInclude Source="avares://KD.UI.Rice/Controls/RiceToolBar.Theme.axaml" />
+        <ResourceInclude Source="avares://KD.UI.Rice/Controls/RiceListView.Theme.axaml" />
+        <ResourceInclude Source="avares://KD.UI.Rice/Controls/RiceCheckedListBox.Theme.axaml" />
+        <ResourceInclude Source="avares://KD.UI.Rice/Controls/RiceCheckTreeView.Theme.axaml" />
+        <ResourceInclude Source="avares://KD.UI.Rice/Controls/RiceSplitContainer.Theme.axaml" />
+        <ResourceInclude Source="avares://KD.UI.Rice/Controls/RiceDateTimePicker.Theme.axaml" />
+        <ResourceInclude Source="avares://KD.UI.Rice/Controls/RiceMdiHost.Theme.axaml" />
+        <ResourceInclude Source="avares://KD.UI.Rice/Controls/RiceDomainUpDown.Theme.axaml" />
+        <ResourceInclude Source="avares://KD.UI.Rice/Controls/RiceImageViewer.Theme.axaml" />
         <ResourceInclude Source="avares://KD.UI.Rice/Controls/RiceSegmentedControl.Theme.axaml" />
         <ResourceInclude Source="avares://KD.UI.Rice/Controls/RiceSkeleton.Theme.axaml" />
         <ResourceInclude Source="avares://KD.UI.Rice/Controls/RiceCommandPalette.Theme.axaml" />
@@ -59,4 +68,6 @@
   <StyleInclude Source="avares://KD.UI.Rice/Controls/RiceGradient.Styles.axaml" />
   <StyleInclude Source="avares://KD.UI.Rice/Controls/Markdowns/MarkdownView.Styles.axaml" />
   <StyleInclude Source="avares://KD.UI.Rice/Controls/RiceShrinkPanel.Styles.axaml" />
+  <StyleInclude Source="avares://KD.UI.Rice/Controls/RiceToolBar.Styles.axaml" />
+  <StyleInclude Source="avares://KD.UI.Rice/Controls/RiceDateTimePicker.Styles.axaml" />
 </Styles>

@@ -1,0 +1,29 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:rice="clr-namespace:KD.UI.Rice.Controls;assembly=KD.UI.Rice"
+             x:Class="KD.UI.Rice.Demo.CheckListsPage">
+  <ScrollViewer>
+    <StackPanel Margin="24" Spacing="16" MaxWidth="820" HorizontalAlignment="Left">
+      <TextBlock FontSize="24" FontWeight="SemiBold" Text="Check lists" />
+      <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource RiceForegroundMutedBrush}"
+                 Text="RiceCheckedListBox is a list with check boxes, a Select all box and a filter. RiceCheckTreeView is a tree with check boxes: checking a node checks all below it, a node with some of its children checked shows the third state." />
+      <Grid ColumnDefinitions="*,16,*">
+        <rice:RiceGroupBox Header="Checked list box">
+          <StackPanel Spacing="8">
+            <rice:RiceCheckedListBox Name="Languages" Height="300" ShowFilter="True" ShowSelectAll="True" />
+            <TextBlock Name="LanguagesResult" TextWrapping="Wrap" Foreground="{DynamicResource RiceForegroundMutedBrush}" />
+          </StackPanel>
+        </rice:RiceGroupBox>
+        <rice:RiceGroupBox Grid.Column="2" Header="Tree with check boxes">
+          <StackPanel Spacing="8">
+            <Border BorderBrush="{DynamicResource RiceBorderBrush}" BorderThickness="1" CornerRadius="6" Height="300"
+                    Background="{DynamicResource RiceSurfaceBrush}">
+              <rice:RiceCheckTreeView Name="Features" />
+            </Border>
+            <TextBlock Name="FeaturesResult" TextWrapping="Wrap" Foreground="{DynamicResource RiceForegroundMutedBrush}" />
+          </StackPanel>
+        </rice:RiceGroupBox>
+      </Grid>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

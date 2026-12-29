@@ -822,15 +822,16 @@ public class RiceDockLayout : TemplatedControl
                 return;
             }
         }
-        // never placed yet: the group of an open pane of the same Group, if there is one
-        if (!_lastGroup.ContainsKey(pane) && pane.Group is { Length: > 0 } name
+        var side = _lastSide.TryGetValue(pane, out var s) ? s : pane.Dock;
+        // never placed yet, at its declared side: the group of an open pane of the same Group, if there is one; a side
+        // asked for (AddPane with a side, a theme's layout) wins over the group
+        if (!_lastGroup.ContainsKey(pane) && side == pane.Dock && pane.Group is { Length: > 0 } name
             && _known.Where(p => p != pane && p.Group == name).Select(p => _model.GroupOf(p)).OfType<DockGroupNode>().FirstOrDefault() is { } mates)
         {
             DockModel.AddToGroup(mates, [pane]);
             _lastGroup[pane] = mates;
             return;
         }
-        var side = _lastSide.TryGetValue(pane, out var s) ? s : pane.Dock;
         _lastGroup[pane] = _model.DockToEdge([pane], side, pane.Size);
     }
 

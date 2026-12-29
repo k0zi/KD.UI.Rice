@@ -18,7 +18,7 @@ themes that every control relies on.
 | [RiceSpinner](rice-spinner.md) | Small busy indicator for buttons and status lines |
 | [RiceLoadingOverlay](rice-loading-overlay.md) | Covers and blocks content while it loads, with ring and message |
 | [RiceSplashScreen](rice-splash-screen.md) | Startup window with the app's name and version; optional loading step and progress bar (indeterminate or 0–100 %) |
-| [Dialogs](rice-dialog.md) | `RiceDialog`: frameless message, question and custom view dialogs with the system icons; in a window or, in a browser, over the content |
+| [Dialogs](rice-dialog.md) | `RiceDialog`: frameless message, question and custom view dialogs with the system icons; in a window or, in a browser, over the content; task dialog parts (heading, command links, radio buttons, verification check box, details, progress, footer) |
 | [Toasts](rice-toast.md) | `RiceToast`: self-closing info / success / warning / error notifications in a corner of the window |
 | [RiceInfoBar](rice-info-bar.md) | Message bar in the page: info / success / warning / error, with action and close button |
 | [RiceEmptyState](rice-empty-state.md) | Placeholder for a view without data: icon, title, description and buttons |
@@ -26,6 +26,16 @@ themes that every control relies on.
 | [RiceBreadcrumb](rice-breadcrumb.md) | Path of the current location with clickable parent levels, on one line or wrapped, segments with menus |
 | [RiceShrinkPanel](rice-shrink-panel.md) | Tool bar row: buttons as wide as their text, the widest cut with an ellipsis (whole text in a tool tip) when the window is narrow |
 | [RiceStatusBar](rice-status-bar.md) | IDE status bar: a path on the left, items on the right, the ones without room in a "…" menu |
+| [RiceToolBar](rice-tool-bar.md) | Tool bar: flat, toggle, drop down and split buttons, the ones without room in a "»" menu; `RiceToolBarTray` with bars dragged between rows |
+| [RiceListView](rice-list-view.md) | List view: details with sortable, resizable columns, large / small icons, list, tiles; groups, check boxes |
+| [RiceCheckedListBox](rice-checked-list-box.md) | List with a check box per item, "Select all" and a filter; bindable checked items |
+| [RiceCheckTreeView](rice-check-tree-view.md) | Tree with three state check boxes: a check goes down to the children and up to the parents |
+| [RiceSplitContainer](rice-split-container.md) | Two panels and a splitter: fixed panel, minimum sizes, bindable distance / ratio, keys, collapse button |
+| [RiceDateTimePicker](rice-date-time-picker.md) | Date and time in one box: fields edited one by one, calendar and time drop-down, optional value, limits |
+| [RiceMdiHost](rice-mdi-host.md) | Child windows in a window (MDI): move, resize, minimize, maximize, cascade, tile, Window menu |
+| [RiceDomainUpDown](rice-domain-up-down.md) | Up / down buttons that step through a list of texts; free text, type-ahead, wrap, sorting |
+| [RiceDataNavigator](rice-data-navigator.md) | Tool bar that moves through a list: first / previous / "3 of 120" / next / last, add, delete |
+| [RiceImageViewer](rice-image-viewer.md) | Picture box with size modes, zoom around the pointer, pan, fit / actual size tool bar, checkerboard |
 | [RiceSegmentedControl](rice-segmented-control.md) | Row of linked buttons, one of them selected |
 | [RiceTabView](rice-tab-view.md) | Tabs with icons, close buttons, drag to reorder and a "+" button |
 | [RiceRibbon](rice-ribbon.md) | Office like ribbon: tabs of command groups that collapse when narrow, minimizable, Alt key tips |

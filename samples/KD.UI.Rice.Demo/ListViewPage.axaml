@@ -1,0 +1,34 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:rice="clr-namespace:KD.UI.Rice.Controls;assembly=KD.UI.Rice"
+             xmlns:icons="clr-namespace:Material.Icons;assembly=Material.Icons"
+             x:Class="KD.UI.Rice.Demo.ListViewPage">
+  <DockPanel Margin="24">
+    <StackPanel DockPanel.Dock="Top" Spacing="12" Margin="0,0,0,12">
+      <TextBlock FontSize="24" FontWeight="SemiBold" Text="List view" />
+      <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource RiceForegroundMutedBrush}"
+                 Text="RiceListView: details with sortable, resizable columns, large and small icons, a list and tiles; groups that collapse and check boxes. Click a header to sort, drag its edge to resize, double click the edge to fit. Double click or Enter opens an item." />
+      <WrapPanel ItemSpacing="12" LineSpacing="8">
+        <rice:RiceSegmentedControl Name="ViewSwitch" SelectedIndex="0">
+          <rice:RiceSegmentedItem Icon="{x:Static icons:MaterialIconKind.ViewList}" Content="Details" />
+          <rice:RiceSegmentedItem Icon="{x:Static icons:MaterialIconKind.ViewGrid}" Content="Large icons" />
+          <rice:RiceSegmentedItem Icon="{x:Static icons:MaterialIconKind.ViewComfy}" Content="Small icons" />
+          <rice:RiceSegmentedItem Icon="{x:Static icons:MaterialIconKind.ViewColumn}" Content="List" />
+          <rice:RiceSegmentedItem Icon="{x:Static icons:MaterialIconKind.ViewAgenda}" Content="Tiles" />
+        </rice:RiceSegmentedControl>
+        <CheckBox Name="GroupsCheck" Content="Groups" IsChecked="True" />
+        <CheckBox Name="ChecksCheck" Content="Check boxes" />
+        <CheckBox Name="GridCheck" Content="Grid lines" />
+      </WrapPanel>
+    </StackPanel>
+    <TextBlock Name="Status" DockPanel.Dock="Bottom" Margin="0,8,0,0" Foreground="{DynamicResource RiceForegroundMutedBrush}" />
+    <rice:RiceListView Name="Files" ShowGroups="True">
+      <rice:RiceListView.Columns>
+        <rice:RiceListViewColumn Header="Name" Width="220" />
+        <rice:RiceListViewColumn Header="Size" Width="90" TextAlignment="Right" />
+        <rice:RiceListViewColumn Header="Type" Width="130" />
+        <rice:RiceListViewColumn Header="Modified" Width="140" />
+      </rice:RiceListView.Columns>
+    </rice:RiceListView>
+  </DockPanel>
+</UserControl>
